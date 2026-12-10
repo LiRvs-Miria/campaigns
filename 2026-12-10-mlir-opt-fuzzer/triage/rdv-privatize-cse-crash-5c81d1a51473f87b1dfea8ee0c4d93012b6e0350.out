@@ -1,0 +1,7 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5c81d1a51473f87b1dfea8ee0c4d93012b6e0350:69:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.data dataOperands(%zero, %reduction : !llvm.ptr, !llvm.ptr) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5c81d1a51473f87b1dfea8ee0c4d93012b6e0350:69:3: note: see current operation: 
+"acc.data"(%0, %1) <{operandSegmentSizes = array<i32: 0, 0, 0, 2>}> ({
+  "acc.terminator"() : () -> ()
+}) : (!llvm.ptr, !llvm.ptr) -> ()

@@ -1,0 +1,21 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1d5452d8e63d7c0b884dd3191ceab59c5c6c2f0b:4:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @get_some_const() -> (i32, i64, f32, f64) {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1d5452d8e63d7c0b884dd3191ceab59c5c6c2f0b:4:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = () -> (i32, i64, f32, f64), sym_name = "get_some_const"}> ({
+  %0 = "wasmssa.const"() <{value = 17 : i32}> : () -> i32
+  %1 = "wasmssa.const"() <{value = -163 : i64}> : () -> i64
+  %2 = "wasmssa.const"() <{value = 3.140000e+00 : f32}> : () -> f32
+  %3 = "wasmssa.const"() <{value = -1.575000e+02 : f64}> : () -> f64
+  "wasmssa.return"(%0, %1, %2, %3) : (i32, i64, f32, f64) -> ()
+}) : () -> ()
+module {
+  wasmssa.func exported @get_some_const() -> (i32, i64, f32, f64) {
+    %0 = wasmssa.const 17 : i32
+    %1 = wasmssa.const -163 : i64
+    %2 = wasmssa.const 3.140000e+00 : f32
+    %3 = wasmssa.const -1.575000e+02 : f64
+    wasmssa.return %0, %1, %2, %3 : i32, i64, f32, f64
+  }
+}
+

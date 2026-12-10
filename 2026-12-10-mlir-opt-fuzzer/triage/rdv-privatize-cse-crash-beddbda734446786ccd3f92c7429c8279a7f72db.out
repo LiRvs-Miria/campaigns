@@ -1,0 +1,11 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-beddbda734446786ccd3f92c7429c8279a7f72db:14:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.parallel num_gangs({%c10_i32 : i32}) dataOperands(%dev : memref<1xi32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-beddbda734446786ccd3f92c7429c8279a7f72db:14:3: note: see current operation: 
+"acc.parallel"(%1, %3) <{numGangsDeviceType = [#acc.device_type<none>], numGangsSegments = array<i32: 1>, operandSegmentSizes = array<i32: 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1>}> ({
+  "acc.loop"(%0, %2, %0) <{auto_ = [#acc.device_type<none>], gang = [#acc.device_type<none>], operandSegmentSizes = array<i32: 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0>, vector = [#acc.device_type<nvidia>]}> ({
+  ^bb0(%arg0: i32):
+    "acc.yield"() : () -> ()
+  }) : (i32, i32, i32) -> ()
+  "acc.yield"() : () -> ()
+}) : (i32, memref<1xi32>) -> ()

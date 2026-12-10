@@ -1,0 +1,4 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-02c50198a9b56e97bb3b1768a2d8961cf3cc9a76:7:5: error: expected children ops to implement TransformOpInterface
+    %module: !transform.any_op {transform.readonly}) -> !transform.any_op {
+    ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-02c50198a9b56e97bb3b1768a2d8961cf3cc9a76:7:5: note: op without interface

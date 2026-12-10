@@ -1,0 +1,16 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-2fd75ca90e3d8fb84d2f1141dc013a10d9261f07:7:1: error: 'spirv.ARM.Graph' op there should be at least one result
+spirv.ARM.Graph @rescale_per_channel_dynamic_input_last_dimension(%arg0: !spirv.arm.tensor<?x?x?xi16>) -> (!spirv.arm.tensor<?x?x?xi16>) {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-2fd75ca90e3d8fb84d2f1141dc013a10d9261f07:7:1: note: see current operation: 
+"spirv.ARM.Graph"() <{function_type = () -> (), sym_name = "rescale_per_channel_dynamic_input_last_dimension", sym_visibility = "private"}> ({
+  %0 = "ub.poison"() <{value = #ub.poison}> : () -> !spirv.arm.tensor<?x?x?xi16>
+  "spirv.ARM.GraphOutputs"(%0) : (!spirv.arm.tensor<?x?x?xi16>) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-2fd75ca90e3d8fb84d2f1141dc013a10d9261f07:18:1: error: 'spirv.ARM.Graph' op there should be at least one result
+spirv.ARM.Graph @rescale_per_channel_dynamic_multiplier_and_shift_length(%arg0: !spirv.arm.tensor<2x3x4xi16>, %multiplier: !spirv.arm.tensor<?xi16>, %shift: !spirv.arm.tensor<?xi8>) -> (!spirv.arm.tensor<2x3x4xi16>) {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-2fd75ca90e3d8fb84d2f1141dc013a10d9261f07:18:1: note: see current operation: 
+"spirv.ARM.Graph"() <{function_type = () -> (), sym_name = "rescale_per_channel_dynamic_multiplier_and_shift_length", sym_visibility = "private"}> ({
+  %0 = "ub.poison"() <{value = #ub.poison}> : () -> !spirv.arm.tensor<2x3x4xi16>
+  "spirv.ARM.GraphOutputs"(%0) : (!spirv.arm.tensor<2x3x4xi16>) -> ()
+}) : () -> ()

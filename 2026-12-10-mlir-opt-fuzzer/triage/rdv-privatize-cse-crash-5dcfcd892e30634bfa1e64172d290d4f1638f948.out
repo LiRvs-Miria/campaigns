@@ -1,0 +1,4 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948:13:8: error: 'llvm.call' op expected var_callee_type to return void
+  %3 = llvm.call @foo(%2, %1, %0) vararg(!llvm.func<i32 (i32, ...)>) : (i32, i32, i32) -> i32
+       ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948:13:8: note: see current operation: "llvm.call"(%1, %0) <{CConv = #llvm.cconv<ccc>, TailCallKind = #llvm.tailcallkind<none>, callee = @foo, fastmathFlags = #llvm.fastmath<none>, op_bundle_sizes = array<i32>, operandSegmentSizes = array<i32: 2, 0>, var_callee_type = !llvm.func<i32 (i32, ...)>}> : (i32, i32) -> ()

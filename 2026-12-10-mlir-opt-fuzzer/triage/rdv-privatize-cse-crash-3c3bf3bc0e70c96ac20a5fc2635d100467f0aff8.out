@@ -1,0 +1,28 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3c3bf3bc0e70c96ac20a5fc2635d100467f0aff8:17:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.data dataOperands(%map : memref<10xf32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3c3bf3bc0e70c96ac20a5fc2635d100467f0aff8:17:3: note: see current operation: 
+"acc.data"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (memref<10xf32>) -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3c3bf3bc0e70c96ac20a5fc2635d100467f0aff8:49:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.data dataOperands(%map : memref<?xf32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3c3bf3bc0e70c96ac20a5fc2635d100467f0aff8:49:3: note: see current operation: 
+"acc.data"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (memref<?xf32>) -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3c3bf3bc0e70c96ac20a5fc2635d100467f0aff8:73:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.data dataOperands(%map : memref<10xf32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3c3bf3bc0e70c96ac20a5fc2635d100467f0aff8:73:3: note: see current operation: 
+"acc.data"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (memref<10xf32>) -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3c3bf3bc0e70c96ac20a5fc2635d100467f0aff8:98:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.data dataOperands(%map : memref<?xf32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3c3bf3bc0e70c96ac20a5fc2635d100467f0aff8:98:3: note: see current operation: 
+"acc.data"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (memref<?xf32>) -> ()

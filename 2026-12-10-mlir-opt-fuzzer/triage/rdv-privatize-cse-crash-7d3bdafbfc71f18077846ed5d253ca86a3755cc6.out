@@ -1,0 +1,44 @@
+module attributes {dlti.dl_spec = #dlti.dl_spec<"dlti.alloca_memory_space" = 5 : ui64, "dlti.global_memory_space" = 1 : ui64>, llvm.target_triple = "amdgcn-amd-amdhsa", omp.is_gpu = true, omp.is_target_device = true} {
+  llvm.func @foo1() attributes {sym_visibility = "private"}
+  llvm.func @foo2() attributes {sym_visibility = "private"}
+  llvm.func @foo3() attributes {sym_visibility = "private"}
+  llvm.func @foo4() attributes {sym_visibility = "private"}
+  omp.private {type = private} "private" @multi_block.privatizer : f32 init {
+  ^bb0(%arg0: !llvm.ptr, %arg1: !llvm.ptr):
+    %0 = llvm.load %arg0 : !llvm.ptr -> f32
+    %1 = llvm.mlir.constant(1 : i32) : i32
+    %2 = llvm.mlir.constant(2 : i32) : i32
+    %3 = llvm.icmp "eq" %1, %2 : i32
+    llvm.cond_br %3, ^bb1, ^bb2
+  ^bb1:  // pred: ^bb0
+    llvm.call @foo1() : () -> ()
+    llvm.br ^bb3
+  ^bb2:  // pred: ^bb0
+    llvm.call @foo2() : () -> ()
+    llvm.br ^bb3
+  ^bb3:  // 2 preds: ^bb1, ^bb2
+    llvm.store %0, %arg1 : f32, !llvm.ptr
+    omp.yield(%arg1 : !llvm.ptr)
+  }
+  omp.private {type = private} "private" @multi_block.privatizer2 : f32 init {
+  ^bb0(%arg0: !llvm.ptr, %arg1: !llvm.ptr):
+    %0 = llvm.load %arg0 : !llvm.ptr -> f32
+    %1 = llvm.mlir.constant(1 : i32) : i32
+    %2 = llvm.mlir.constant(2 : i32) : i32
+    %3 = llvm.icmp "eq" %1, %2 : i32
+    llvm.cond_br %3, ^bb1, ^bb2
+  ^bb1:  // pred: ^bb0
+    llvm.call @foo3() : () -> ()
+    llvm.br ^bb3
+  ^bb2:  // pred: ^bb0
+    llvm.call @foo4() : () -> ()
+    llvm.br ^bb3
+  ^bb3:  // 2 preds: ^bb1, ^bb2
+    llvm.store %0, %arg1 : f32, !llvm.ptr
+    omp.yield(%arg1 : !llvm.ptr)
+  }
+  llvm.func @parallel_op_private_multi_block() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

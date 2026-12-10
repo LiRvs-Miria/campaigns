@@ -1,0 +1,109 @@
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":20:5): error: 'llvm.call' op 'bar' does not reference a symbol in the current scope
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":24:5): error: 'llvm.call' op 'baz' does not reference a symbol in the current scope
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":20:5): error: 'llvm.call' op 'bar' does not reference a symbol in the current scope
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":40:7): error: 'omp.teams' op expected symbol reference @add_reduction_byref_box_5xf32 to point to a reduction declaration
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":32:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":35:11): error: block with no terminator, has %2 = "llvm.addrspacecast"(%1) : (!llvm.ptr<5>) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":36:11): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":36:11): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":34:11): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":36:11): error: block with no terminator, has %3 = "omp.map.info"(%2) <{map_capture_type = #omp.variable_capture_kind<ByRef>, map_type = #omp.clause_map_flags<to|from>, name = "x", operandSegmentSizes = array<i32: 1, 0, 0, 0>, partial_map = false, var_ptr_type = !llvm.array<5 x f32>}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":37:5): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":36:11): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":35:11): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":37:5): error: block with no terminator, has 
+"omp.target"(<<UNKNOWN SSA VALUE>>) <{kernel_type = #omp.kernel_type<spmd>, operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0>}> ({
+^bb0(%arg0: !llvm.ptr):
+  %0 = "llvm.mlir.constant"() <{value = 1 : i32}> : () -> i32
+  %1 = "llvm.mlir.constant"() <{value = 10 : i32}> : () -> i32
+  "omp.teams"(%arg0) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 1, 0>, reduction_byref = array<i1: true>, reduction_syms = [@add_reduction_byref_box_5xf32]}> ({
+  ^bb0(%arg1: !llvm.ptr):
+    "omp.parallel"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0>}> ({
+      "omp.distribute"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0>}> ({
+        "omp.wsloop"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0>}> ({
+          "omp.loop_nest"(%0, %1, %0) <{loop_inclusive}> ({
+          ^bb0(%arg2: i32):
+            "omp.yield"() : () -> ()
+          }) : (i32, i32, i32) -> ()
+        }) {omp.composite} : () -> ()
+      }) {omp.composite} : () -> ()
+      "omp.terminator"() : () -> ()
+    }) {omp.composite} : () -> ()
+    "omp.terminator"() : () -> ()
+  }) {omp.combined} : (!llvm.ptr) -> ()
+  "omp.terminator"() : () -> ()
+}) {omp.combined} : (!llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":37:5): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":39:14): error: block with no terminator, has %1 = "llvm.mlir.constant"() <{value = 10 : i32}> : () -> i32
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":44:15): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":44:15): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":44:15): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":40:7): error: block with no terminator, has 
+"omp.teams"(%arg0) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 1, 0>, reduction_byref = array<i1: true>, reduction_syms = [@add_reduction_byref_box_5xf32]}> ({
+^bb0(%arg1: !llvm.ptr):
+  "omp.parallel"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0>}> ({
+    "omp.distribute"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0>}> ({
+      "omp.wsloop"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0>}> ({
+        "omp.loop_nest"(%0, %1, %0) <{loop_inclusive}> ({
+        ^bb0(%arg2: i32):
+          "omp.yield"() : () -> ()
+        }) : (i32, i32, i32) -> ()
+      }) {omp.composite} : () -> ()
+    }) {omp.composite} : () -> ()
+    "omp.terminator"() : () -> ()
+  }) {omp.composite} : () -> ()
+  "omp.terminator"() : () -> ()
+}) {omp.combined} : (!llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":37:5): error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":37:5): error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":37:5): error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":40:7): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":41:9): error: block with no terminator, has 
+"omp.parallel"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0>}> ({
+  "omp.distribute"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0>}> ({
+    "omp.wsloop"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0>}> ({
+      "omp.loop_nest"(%0, %1, %0) <{loop_inclusive}> ({
+      ^bb0(%arg2: i32):
+        "omp.yield"() : () -> ()
+      }) : (i32, i32, i32) -> ()
+    }) {omp.composite} : () -> ()
+  }) {omp.composite} : () -> ()
+  "omp.terminator"() : () -> ()
+}) {omp.composite} : () -> ()
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":37:5): error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":37:5): error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":41:9): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":42:11): error: block with no terminator, has 
+"omp.distribute"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0>}> ({
+  "omp.wsloop"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0>}> ({
+    "omp.loop_nest"(%0, %1, %0) <{loop_inclusive}> ({
+    ^bb0(%arg2: i32):
+      "omp.yield"() : () -> ()
+    }) : (i32, i32, i32) -> ()
+  }) {omp.composite} : () -> ()
+}) {omp.composite} : () -> ()
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":41:9): error: 'omp.composite' attribute present in non-composite operation
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":41:9): error: 'omp.composite' attribute present in non-composite operation
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":42:11): error: 'omp.distribute' op loop wrapper does not contain exactly one nested op
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":43:13): error: 'omp.wsloop' op loop wrapper does not contain exactly one nested op
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":44:15): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":12:10): error: block with no terminator, has %2 = "llvm.alloca"(%1) <{elem_type = !llvm.struct<(ptr, i64, i32, i8, i8, i8, i8, array<1 x array<3 x i64>>)>}> : (i64) -> !llvm.ptr<5>
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":13:10): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":13:10): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":12:10): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":13:10): error: block with no terminator, has %3 = "llvm.addrspacecast"(%2) : (!llvm.ptr<5>) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":14:5): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":20:5): error: block with no terminator, has "llvm.call"() <{CConv = #llvm.cconv<ccc>, TailCallKind = #llvm.tailcallkind<none>, callee = @bar, fastmathFlags = #llvm.fastmath<none>, op_bundle_sizes = array<i32>, operandSegmentSizes = array<i32: 0, 0>}> : () -> ()
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":24:5): error: block with no terminator, has "llvm.call"() <{CConv = #llvm.cconv<ccc>, TailCallKind = #llvm.tailcallkind<none>, callee = @baz, fastmathFlags = #llvm.fastmath<none>, op_bundle_sizes = array<i32>, operandSegmentSizes = array<i32: 0, 0>}> : () -> ()
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":10:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":28:10): error: block with no terminator, has %0 = "llvm.getelementptr"(%arg0) <{elem_type = !llvm.struct<(ptr, i64, i32, i8, i8, i8, i8)>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: 0, 0>}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc":29:5): error: null operand found

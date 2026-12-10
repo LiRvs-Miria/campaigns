@@ -1,0 +1,68 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:3:1: error: 'wasmssa.global' op Wasm symbols do not support private visibility
+wasmssa.global @global_i32 i32 mutable : {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:3:1: note: see current operation: 
+"wasmssa.global"() <{isMutable, sym_name = "global_i32", type = i32}> ({
+  %0 = "wasmssa.const"() <{value = 66560 : i32}> : () -> i32
+  "wasmssa.return"(%0) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:8:1: error: 'wasmssa.global' op Wasm symbols do not support private visibility
+wasmssa.global @global_i64 i64 mutable : {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:8:1: note: see current operation: 
+"wasmssa.global"() <{isMutable, sym_name = "global_i64", type = i64}> ({
+  %0 = "wasmssa.const"() <{value = 37017 : i64}> : () -> i64
+  "wasmssa.return"(%0) : (i64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:13:1: error: 'wasmssa.global' op Wasm symbols do not support private visibility
+wasmssa.global @global_f32 f32 mutable : {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:13:1: note: see current operation: 
+"wasmssa.global"() <{isMutable, sym_name = "global_f32", type = f32}> ({
+  %0 = "wasmssa.const"() <{value = 1.250000e-01 : f32}> : () -> f32
+  "wasmssa.return"(%0) : (f32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:18:1: error: 'wasmssa.global' op Wasm symbols do not support private visibility
+wasmssa.global @global_f64 f64 mutable : {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:18:1: note: see current operation: 
+"wasmssa.global"() <{isMutable, sym_name = "global_f64", type = f64}> ({
+  %0 = "wasmssa.const"() <{value = 3.140000e+00 : f64}> : () -> f64
+  "wasmssa.return"(%0) : (f64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:23:1: error: 'wasmssa.global' op Wasm symbols do not support private visibility
+wasmssa.global @global_user0 i32 mutable : {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:23:1: note: see current operation: 
+"wasmssa.global"() <{isMutable, sym_name = "global_user0", type = i32}> ({
+  %0 = "wasmssa.global_get"() <{global = @global_top_define}> : () -> i32
+  "wasmssa.return"(%0) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:28:1: error: 'wasmssa.import_global' op Wasm imports must have nested visibility
+wasmssa.import_global "extern_global_var" from "module" as @global_top_define nested : i32
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-a7c5862f630e55268852df013f8af313ff0148e4:28:1: note: see current operation: "wasmssa.import_global"() <{importName = "extern_global_var", moduleName = "module", sym_name = "global_top_define", type = i32}> : () -> ()
+module {
+  wasmssa.global @global_i32 i32 mutable : {
+    %0 = wasmssa.const 66560 : i32
+    wasmssa.return %0 : i32
+  }
+  wasmssa.global @global_i64 i64 mutable : {
+    %0 = wasmssa.const 37017 : i64
+    wasmssa.return %0 : i64
+  }
+  wasmssa.global @global_f32 f32 mutable : {
+    %0 = wasmssa.const 1.250000e-01 : f32
+    wasmssa.return %0 : f32
+  }
+  wasmssa.global @global_f64 f64 mutable : {
+    %0 = wasmssa.const 3.140000e+00 : f64
+    wasmssa.return %0 : f64
+  }
+  wasmssa.global @global_user0 i32 mutable : {
+    %0 = wasmssa.global_get @global_top_define : i32
+    wasmssa.return %0 : i32
+  }
+  wasmssa.import_global "extern_global_var" from "module" as @global_top_define : i32
+}
+

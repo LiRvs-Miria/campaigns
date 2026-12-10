@@ -1,0 +1,8 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-af3659016c23db2fce6a99c56311602c1abf6ac3:11:5: error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+    omp.target kernel_type(spmd) host_eval(%x -> %lb, %x -> %ub, %x -> %step : i32, i32, i32) map_entries(%0 -> %ptr : !llvm.ptr) {
+    ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-af3659016c23db2fce6a99c56311602c1abf6ac3:11:5: note: see current operation: 
+"omp.target"(<<UNKNOWN SSA VALUE>>, <<UNKNOWN SSA VALUE>>, <<UNKNOWN SSA VALUE>>, <<UNKNOWN SSA VALUE>>) <{kernel_type = #omp.kernel_type<spmd>, operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0>}> ({
+^bb0(%arg0: i32, %arg1: i32, %arg2: i32, %arg3: !llvm.ptr):
+  "omp.terminator"() : () -> ()
+}) {omp.combined} : (i32, i32, i32, !llvm.ptr) -> ()

@@ -1,0 +1,10 @@
+module attributes {omp.is_target_device = false, omp.target_triples = ["amdgcn-amd-amdhsa"]} {
+  llvm.func @omp_map_common_block_using_common_block_members() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+  llvm.func @omp_map_common_block_using_common_block_symbol() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+  llvm.mlir.global common @var_common_(dense<0> : vector<8xi8>) {addr_space = 0 : i32, alignment = 4 : i64, sym_visibility = "private"} : !llvm.array<8 x i8>
+}
+

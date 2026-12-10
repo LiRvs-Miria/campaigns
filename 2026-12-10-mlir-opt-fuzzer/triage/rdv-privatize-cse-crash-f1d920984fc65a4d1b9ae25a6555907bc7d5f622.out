@@ -1,0 +1,13 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f1d920984fc65a4d1b9ae25a6555907bc7d5f622:4:1: error: 'wasmssa.memory' op Wasm symbols do not support private visibility
+wasmssa.memory @mem1 !wasmssa<limit[512:]>
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f1d920984fc65a4d1b9ae25a6555907bc7d5f622:4:1: note: see current operation: "wasmssa.memory"() <{limits = !wasmssa<limit[512:]>, sym_name = "mem1"}> : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f1d920984fc65a4d1b9ae25a6555907bc7d5f622:7:1: error: 'wasmssa.memory' op Wasm symbols do not support private visibility
+wasmssa.memory exported @mem2 !wasmssa<limit[0:65536]>
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f1d920984fc65a4d1b9ae25a6555907bc7d5f622:7:1: note: see current operation: "wasmssa.memory"() <{exported, limits = !wasmssa<limit[0: 65536]>, sym_name = "mem2"}> : () -> ()
+module {
+  wasmssa.memory @mem1 !wasmssa<limit[512:]>
+  wasmssa.memory exported @mem2 !wasmssa<limit[0: 65536]>
+}
+

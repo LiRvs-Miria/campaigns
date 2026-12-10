@@ -1,0 +1,97 @@
+// RUN: mlir-translate -mlir-to-llvmir -split-input-file %s > %t.ll
+// RUN: FileCheck %s --check-prefixes=CHECK,VIRTUAL < %t.ll
+// RUN: FileCheck %s --check-prefix=GATE < %t.ll
+// RUN: mlir-translate -mlir-to-llvmir -openmp-disable-virtual-collapse=false -split-input-file %s | FileCheck %s --check-prefixes=CHECK,VIRTUAL
+// RUN: mlir-translate -mlir-to-llvmir -openmp-disable-virtual-collapse -split-input-file %s | FileCheck %s --implicit-check-not=omp_collapsed.init --check-prefixes=CHECK,DIVMOD
+
+// -----
+
+// These clauses and collapse depths independently exclude Virtual.
+// GATE-LABEL: define void @fallbacks(
+// GATE-NOT: omp_collapsed.init
+// GATE: {{^}}}
+// CHECK-LABEL: define void @fallbacks(
+// CHECK-DAG: call void @sink3(i32 0,
+// CHECK-DAG: call void @sink(i32 1,
+// CHECK-DAG: call void @sink(i32 2,
+// CHECK-DAG: call void @sink(i32 3,
+// CHECK-DAG: call void @sink(i32 4,
+// CHECK-DAG: call void @sink(i32 5,
+// CHECK-DAG: call void @sink(i32 8,
+// CHECK: {{^}}}
+omp.private {type = linear} @lin.i32 : i32
+
+llvm.func @fallbacks(%linear: !llvm.ptr) {
+  %zero = llvm.mlir.constant(0 : i32) : i32
+  %one = llvm.mlir.constant(1 : i32) : i32
+  %two = llvm.mlir.constant(2 : i32) : i32
+  %three = llvm.mlir.constant(3 : i32) : i32
+  %four = llvm.mlir.constant(4 : i32) : i32
+  %five = llvm.mlir.constant(5 : i32) : i32
+  %eight = llvm.mlir.constant(8 : i32) : i32
+  omp.wsloop {
+    omp.loop_nest (%i, %j, %k) : i32 = (%zero, %zero, %zero) to (%two, %three, %four) step (%one, %one, %one) collapse(3) {
+      llvm.call @sink3(%zero, %i, %j, %k) : (i32, i32, i32, i32) -> ()
+      omp.yield
+    }
+  }
+  omp.wsloop schedule(static = %one : i32) {
+    omp.loop_nest (%i, %j) : i32 = (%zero, %zero) to (%three, %five) step (%one, %one) collapse(2) {
+      llvm.call @sink(%one, %i, %j) : (i32, i32, i32) -> ()
+      omp.yield
+    }
+  }
+  omp.wsloop schedule(dynamic) {
+    omp.loop_nest (%i, %j) : i32 = (%zero, %zero) to (%three, %five) step (%one, %one) collapse(2) {
+      llvm.call @sink(%two, %i, %j) : (i32, i32, i32) -> ()
+      omp.yield
+    }
+  }
+  omp.wsloop schedule(guided) {
+    omp.loop_nest (%i, %j) : i32 = (%zero, %zero) to (%three, %five) step (%one, %one) collapse(2) {
+      llvm.call @sink(%three, %i, %j) : (i32, i32, i32) -> ()
+      omp.yield
+    }
+  }
+  omp.wsloop schedule(runtime) {
+    omp.loop_nest (%i, %j) : i32 = (%zero, %zero) to (%three, %five) step (%one, %one) collapse(2) {
+      llvm.call @sink(%four, %i, %j) : (i32, i32, i32) -> ()
+      omp.yield
+    }
+  }
+  omp.wsloop ordered(2) {
+    omp.loop_nest (%i, %j) : i32 = (%zero, %zero) to (%three, %five) step (%one, %one) collapse(2) {
+      llvm.call @sink(%five, %i, %j) : (i32, i32, i32) -> ()
+      omp.yield
+    }
+  }
+  omp.wsloop linear(@lin.i32 %linear -> %linear_private : !llvm.ptr = %one : i32) linear_var_types([i32]) {
+    omp.loop_nest (%i, %j) : i32 = (%zero, %zero) to (%three, %five)
+        step (%one, %one) collapse(2) {
+      llvm.call @sink(%eight, %i, %j) : (i32, i32, i32) -> ()
+      omp.yield
+    }
+  }
+  llvm.return
+}
+llvm.func @sink(i32, i32, i32)
+llvm.func @sink3(i32, i32, i32, i32)
+
+// -----
+
+// The runtime third level and its collapsed SIMD nest stay inside each
+// assigned pair. SIMD metadata belongs to the SIMD loop, not the row loops.
+// CHECK-LABEL: define void @partial_simd(
+// VIRTUAL: [[KCOUNT:%omp_loop.tripcount[^ ]*]] = select i1 {{.*}}, i32 0, i32 {{.*}}
+// VIRTUAL: store i32 14, ptr %p.upperbound,
+// VIRTUAL: omp_collapsed.decode:
+// VIRTUAL: [[OUTER:omp_loop.header[0-9]*]]:
+// VIRTUAL: [[INNER:omp_loop.header[0-9]+]]:
+// VIRTUAL: [[KHEADER:omp_loop.header[0-9]+]]:
+// VIRTUAL: [[K:%[^ ]+]] = phi i32 [ 0, {{.*}} ], [ [[KNEXT:%[^ ]+]], %[[KLATCH:omp_loop.inc[0-9]+]] ]
+// VIRTUAL: icmp ult i32 [[K]], [[KCOUNT]]{{(,|$)}}
+// VIRTUAL: [[KSTEP:%[^ ]+]] = mul i32 [[K]], 1{{(,|$)}}
+// VIRTUAL: [[KSOURCE:%[^ ]+]] = add i32 [[KSTEP]], 0{{(,|$)}}
+// VIRTUAL: call void @consume_prefix(i32 {{.*}}, i32 {{.*}}, i32 [[KSOURCE]])
+// DIVMOD: omp_collapsed.header{{[0-9]*}}:
+// CHECK: store i32 {{.*}}, ptr {{.*}}, {{.*}}!llvm.access.group ![[GROUP:[0-9]+]]

@@ -1,0 +1,37 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5a9581af02782cd011c4e458d582805d226880cb:15:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @shl_i32(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>) -> i32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5a9581af02782cd011c4e458d582805d226880cb:15:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (i32, i32) -> i32, sym_name = "shl_i32"}> ({
+^bb0(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i32>) -> i32
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to i32>) -> i32
+  %2 = "wasmssa.shl"(%0, %1) : (i32, i32) -> i32
+  "wasmssa.return"(%2) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5a9581af02782cd011c4e458d582805d226880cb:33:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @shl_i64(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>) -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5a9581af02782cd011c4e458d582805d226880cb:33:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (i64, i64) -> i64, sym_name = "shl_i64"}> ({
+^bb0(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i64>) -> i64
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to i64>) -> i64
+  %2 = "wasmssa.shl"(%0, %1) : (i64, i64) -> i64
+  "wasmssa.return"(%2) : (i64) -> ()
+}) : () -> ()
+module {
+  wasmssa.func exported @shl_i32(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>) -> i32 {
+    %0 = wasmssa.local_get %arg0 : ref to i32
+    %1 = wasmssa.local_get %arg1 : ref to i32
+    %2 = wasmssa.shl %0 by %1 bits : i32
+    wasmssa.return %2 : i32
+  }
+  wasmssa.func exported @shl_i64(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>) -> i64 {
+    %0 = wasmssa.local_get %arg0 : ref to i64
+    %1 = wasmssa.local_get %arg1 : ref to i64
+    %2 = wasmssa.shl %0 by %1 bits : i64
+    wasmssa.return %2 : i64
+  }
+}
+

@@ -1,0 +1,71 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c40529bbe3751c26124d688065dc6b2d41cb38de:4:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @select_i32() -> i32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c40529bbe3751c26124d688065dc6b2d41cb38de:4:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i32, sym_name = "select_i32"}> ({
+  %0 = "wasmssa.const"() <{value = 1 : i32}> : () -> i32
+  %1 = "wasmssa.const"() <{value = 12 : i32}> : () -> i32
+  %2 = "wasmssa.const"() <{value = 50 : i32}> : () -> i32
+  %3 = "wasmssa.select"(%1, %2, %0) : (i32, i32, i32) -> i32
+  "wasmssa.return"(%3) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c40529bbe3751c26124d688065dc6b2d41cb38de:20:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @select_i64() -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c40529bbe3751c26124d688065dc6b2d41cb38de:20:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i64, sym_name = "select_i64"}> ({
+  %0 = "wasmssa.const"() <{value = 0 : i32}> : () -> i32
+  %1 = "wasmssa.const"() <{value = 12 : i64}> : () -> i64
+  %2 = "wasmssa.const"() <{value = 50 : i64}> : () -> i64
+  %3 = "wasmssa.select"(%1, %2, %0) : (i64, i64, i32) -> i64
+  "wasmssa.return"(%3) : (i64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c40529bbe3751c26124d688065dc6b2d41cb38de:36:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @select_f32() -> f32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c40529bbe3751c26124d688065dc6b2d41cb38de:36:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> f32, sym_name = "select_f32"}> ({
+  %0 = "wasmssa.const"() <{value = 1 : i32}> : () -> i32
+  %1 = "wasmssa.const"() <{value = 1.250000e-01 : f32}> : () -> f32
+  %2 = "wasmssa.const"() <{value = 2.500000e-01 : f32}> : () -> f32
+  %3 = "wasmssa.select"(%1, %2, %0) : (f32, f32, i32) -> f32
+  "wasmssa.return"(%3) : (f32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c40529bbe3751c26124d688065dc6b2d41cb38de:52:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @select_f64() -> f64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c40529bbe3751c26124d688065dc6b2d41cb38de:52:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> f64, sym_name = "select_f64"}> ({
+  %0 = "wasmssa.const"() <{value = 0 : i32}> : () -> i32
+  %1 = "wasmssa.const"() <{value = 3.140000e+00 : f64}> : () -> f64
+  %2 = "wasmssa.const"() <{value = 2.718000e+00 : f64}> : () -> f64
+  %3 = "wasmssa.select"(%1, %2, %0) : (f64, f64, i32) -> f64
+  "wasmssa.return"(%3) : (f64) -> ()
+}) : () -> ()
+module {
+  wasmssa.func @select_i32() {
+    %0 = wasmssa.const 1 : i32
+    %1 = wasmssa.const 12 : i32
+    %2 = wasmssa.const 50 : i32
+    wasmssa.return
+  }
+  wasmssa.func @select_i64() {
+    %0 = wasmssa.const 0 : i32
+    %1 = wasmssa.const 12 : i64
+    %2 = wasmssa.const 50 : i64
+    wasmssa.return
+  }
+  wasmssa.func @select_f32() {
+    %0 = wasmssa.const 1 : i32
+    %1 = wasmssa.const 1.250000e-01 : f32
+    %2 = wasmssa.const 2.500000e-01 : f32
+    wasmssa.return
+  }
+  wasmssa.func @select_f64() {
+    %0 = wasmssa.const 0 : i32
+    %1 = wasmssa.const 3.140000e+00 : f64
+    %2 = wasmssa.const 2.718000e+00 : f64
+    wasmssa.return
+  }
+}
+

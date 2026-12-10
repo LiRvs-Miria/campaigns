@@ -1,0 +1,21 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64:47:3: error: 'acc.parallel' op expected private as defining op
+  acc.parallel private(%priv : memref<?xi32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64:47:3: note: see current operation: 
+"acc.parallel"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0>}> ({
+  "acc.yield"() : () -> ()
+}) : (memref<?xi32>) -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64:62:3: error: 'acc.parallel' op expected private as defining op
+  acc.parallel private(%priv : memref<i32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64:62:3: note: see current operation: 
+"acc.parallel"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0>}> ({
+  "acc.yield"() : () -> ()
+}) : (memref<i32>) -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64:76:3: error: 'acc.parallel' op expected private as defining op
+  acc.parallel private(%priv : memref<i32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64:76:3: note: see current operation: 
+"acc.parallel"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0>}> ({
+  "acc.yield"() : () -> ()
+}) : (memref<i32>) -> ()

@@ -1,0 +1,6 @@
+module attributes {dlti.dl_spec = #dlti.dl_spec<"dlti.alloca_memory_space" = 5 : ui32>, llvm.target_triple = "amdgcn-amd-amdhsa", omp.is_gpu = true, omp.is_target_device = true} {
+  llvm.func @_QQmain() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

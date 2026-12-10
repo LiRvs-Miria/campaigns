@@ -1,0 +1,33 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-e168587fe9cada62b50608ff1cb96c7739b13fce:10:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @clz_i32(%arg0: !wasmssa<local ref to i32>) -> i32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-e168587fe9cada62b50608ff1cb96c7739b13fce:10:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (i32) -> i32, sym_name = "clz_i32"}> ({
+^bb0(%arg0: !wasmssa<local ref to i32>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i32>) -> i32
+  %1 = "wasmssa.clz"(%0) : (i32) -> i32
+  "wasmssa.return"(%1) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-e168587fe9cada62b50608ff1cb96c7739b13fce:23:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @clz_i64(%arg0: !wasmssa<local ref to i64>) -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-e168587fe9cada62b50608ff1cb96c7739b13fce:23:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (i64) -> i64, sym_name = "clz_i64"}> ({
+^bb0(%arg0: !wasmssa<local ref to i64>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i64>) -> i64
+  %1 = "wasmssa.clz"(%0) : (i64) -> i64
+  "wasmssa.return"(%1) : (i64) -> ()
+}) : () -> ()
+module {
+  wasmssa.func exported @clz_i32(%arg0: !wasmssa<local ref to i32>) -> i32 {
+    %0 = wasmssa.local_get %arg0 : ref to i32
+    %1 = wasmssa.clz %0 : i32
+    wasmssa.return %1 : i32
+  }
+  wasmssa.func exported @clz_i64(%arg0: !wasmssa<local ref to i64>) -> i64 {
+    %0 = wasmssa.local_get %arg0 : ref to i64
+    %1 = wasmssa.clz %0 : i64
+    wasmssa.return %1 : i64
+  }
+}
+

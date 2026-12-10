@@ -1,0 +1,7 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712:103:3: error: expect data entry operation as defining op
+  acc.host_data dataOperands(%devptr : memref<f32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712:103:3: note: see current operation: 
+"acc.host_data"(%0) <{operandSegmentSizes = array<i32: 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (memref<f32>) -> ()

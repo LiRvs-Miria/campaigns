@@ -1,0 +1,6 @@
+module attributes {omp.is_gpu = false, omp.is_target_device = false, omp.requires = #omp.clause_requires<none>, omp.target_triples = ["amdgcn-amd-amdhsa"], omp.version = #omp.version<version = 52>} {
+  llvm.func @map_optional_descriptor() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

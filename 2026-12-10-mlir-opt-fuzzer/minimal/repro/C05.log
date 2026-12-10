@@ -1,0 +1,13 @@
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":46:10): error: 'acc.reduction' op expected symbol reference @reduction_mul_array to point to a reduction declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":44:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":46:10): error: block with no terminator, has %0 = "acc.reduction"(%arg0) <{dataClause = #acc.data_clause<acc_reduction>, implicit = false, modifiers = #acc.data_clause_modifier<none>, operandSegmentSizes = array<i32: 1, 0, 0, 0>, recipe = @reduction_mul_array, structured = true, varType = complex<f32>}> : (memref<4xcomplex<f32>>) -> memref<4xcomplex<f32>>
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":47:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":47:3): error: block with no terminator, has 
+"acc.parallel"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0>}> ({
+  "acc.yield"() : () -> ()
+}) : (memref<4xcomplex<f32>>) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":47:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":35:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":37:8): error: block with no terminator, has %0 = "memref.alloca"() <{operandSegmentSizes = array<i32: 0, 0>}> : () -> memref<4xcomplex<f32>>
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":38:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5279c337c1b683228b4daebf9308d352a159acd1":35:1): error: empty block: expect at least a terminator

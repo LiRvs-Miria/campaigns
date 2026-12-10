@@ -1,0 +1,71 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-121fb77fab6eafec57eb94c4974133a5095368f1:15:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @rem_ui_32(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>) -> i32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-121fb77fab6eafec57eb94c4974133a5095368f1:15:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (i32, i32) -> i32, sym_name = "rem_ui_32"}> ({
+^bb0(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i32>) -> i32
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to i32>) -> i32
+  %2 = "wasmssa.rem_ui"(%0, %1) : (i32, i32) -> i32
+  "wasmssa.return"(%2) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-121fb77fab6eafec57eb94c4974133a5095368f1:33:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @rem_si_32(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>) -> i32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-121fb77fab6eafec57eb94c4974133a5095368f1:33:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (i32, i32) -> i32, sym_name = "rem_si_32"}> ({
+^bb0(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i32>) -> i32
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to i32>) -> i32
+  %2 = "wasmssa.rem_si"(%0, %1) : (i32, i32) -> i32
+  "wasmssa.return"(%2) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-121fb77fab6eafec57eb94c4974133a5095368f1:51:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @rem_ui_64(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>) -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-121fb77fab6eafec57eb94c4974133a5095368f1:51:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (i64, i64) -> i64, sym_name = "rem_ui_64"}> ({
+^bb0(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i64>) -> i64
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to i64>) -> i64
+  %2 = "wasmssa.rem_ui"(%0, %1) : (i64, i64) -> i64
+  "wasmssa.return"(%2) : (i64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-121fb77fab6eafec57eb94c4974133a5095368f1:69:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @rem_si_64(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>) -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-121fb77fab6eafec57eb94c4974133a5095368f1:69:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (i64, i64) -> i64, sym_name = "rem_si_64"}> ({
+^bb0(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i64>) -> i64
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to i64>) -> i64
+  %2 = "wasmssa.rem_si"(%0, %1) : (i64, i64) -> i64
+  "wasmssa.return"(%2) : (i64) -> ()
+}) : () -> ()
+module {
+  wasmssa.func exported @rem_ui_32(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>) -> i32 {
+    %0 = wasmssa.local_get %arg0 : ref to i32
+    %1 = wasmssa.local_get %arg1 : ref to i32
+    %2 = wasmssa.rem_ui %0 %1 : i32
+    wasmssa.return %2 : i32
+  }
+  wasmssa.func exported @rem_si_32(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>) -> i32 {
+    %0 = wasmssa.local_get %arg0 : ref to i32
+    %1 = wasmssa.local_get %arg1 : ref to i32
+    %2 = wasmssa.rem_si %0 %1 : i32
+    wasmssa.return %2 : i32
+  }
+  wasmssa.func exported @rem_ui_64(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>) -> i64 {
+    %0 = wasmssa.local_get %arg0 : ref to i64
+    %1 = wasmssa.local_get %arg1 : ref to i64
+    %2 = wasmssa.rem_ui %0 %1 : i64
+    wasmssa.return %2 : i64
+  }
+  wasmssa.func exported @rem_si_64(%arg0: !wasmssa<local ref to i64>, %arg1: !wasmssa<local ref to i64>) -> i64 {
+    %0 = wasmssa.local_get %arg0 : ref to i64
+    %1 = wasmssa.local_get %arg1 : ref to i64
+    %2 = wasmssa.rem_si %0 %1 : i64
+    wasmssa.return %2 : i64
+  }
+}
+

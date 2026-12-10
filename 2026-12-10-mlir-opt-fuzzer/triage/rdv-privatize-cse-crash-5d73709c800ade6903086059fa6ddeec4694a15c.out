@@ -1,0 +1,7 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5d73709c800ade6903086059fa6ddeec4694a15c:28:7: error: 'omp.simd' op loop wrapper does not contain exactly one nested op
+      omp.simd {
+      ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5d73709c800ade6903086059fa6ddeec4694a15c:28:7: note: see current operation: 
+"omp.simd"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0>}> ({
+^bb0:
+}) {omp.composite} : () -> ()

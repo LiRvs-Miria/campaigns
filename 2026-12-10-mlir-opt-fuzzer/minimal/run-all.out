@@ -1,0 +1,27 @@
+environment: line 6: /tmp/opencode/campaign-2026-12-10/minimal/repro/C01.mlir: No such file or directory
+C01 rc=1 size=MISSING
+C00 rc=0 size=56
+C05 rc=0 size=663
+C02 rc=0 size=681
+C04 rc=0 size=710
+environment: line 6: /tmp/opencode/campaign-2026-12-10/minimal/repro/C10.mlir: No such file or directory
+C10 rc=1 size=MISSING
+C07 rc=0 size=577
+C03 rc=0 size=653
+C06 rc=0 size=1503
+environment: line 6: /tmp/opencode/campaign-2026-12-10/minimal/repro/C11.mlir: No such file or directory
+C11 rc=1 size=MISSING
+C14 rc=0 size=333
+C13 rc=0 size=211
+C08 rc=0 size=721
+C09 rc=0 size=733
+C12 rc=0 size=309
+C18 rc=0 size=418
+C15 rc=0 size=544
+C20 rc=0 size=341
+C19 rc=0 size=359
+C16 rc=0 size=988
+C23 rc=0 size=272
+C17 rc=0 size=2052
+C22 rc=0 size=2503
+ALL DONE 2026-12-10T06:49:49+00:00

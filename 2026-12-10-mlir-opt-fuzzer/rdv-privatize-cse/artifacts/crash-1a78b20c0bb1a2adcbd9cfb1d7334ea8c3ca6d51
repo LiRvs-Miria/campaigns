@@ -1,0 +1,71 @@
+// RUN: mlir-translate -mlir-to-llvmir -split-input-file %s | FileCheck %s
+
+// A declare_mapper map clause with an iterator modifier yields one
+// bounds-described omp.map.info per iteration: the array base stays in
+// var_ptr and bounds select the mapped element, the same shape used for an
+// ordinary array-section map. Each iteration is pushed at runtime via
+// __tgt_push_mapper_component since the trip count is not statically known.
+//
+// As for statically-known members, the iterated elements are grouped under a
+// parent component via MEMBER_OF. When the mapper does not map the variable
+// itself, a storage-only parent is synthesized that spans exactly the
+// elements the iterators expand to (its begin/end are the runtime min/max
+// over a pre-pass of the iterations) and is skipped when every iterator has a
+// zero trip count. It is pushed first; each element is then pushed with the
+// array base as its base pointer, MEMBER_OF(1) in its map type, and a size
+// derived from its bounds.
+
+module attributes {omp.target_triples = ["amdgcn-amd-amdhsa"]} {
+  omp.declare_mapper @mapper_with_iterator : !llvm.struct<"mapper_type", (array<10 x i32>)> {
+  ^bb0(%arg: !llvm.ptr):
+    %c0 = llvm.mlir.constant(0 : i64) : i64
+    %c9 = llvm.mlir.constant(9 : i64) : i64
+    %c1 = llvm.mlir.constant(1 : i64) : i64
+    %it = omp.iterator(%iv: i64) = (%c0 to %c9 step %c1) {
+      %field = llvm.getelementptr %arg[0, 0] : (!llvm.ptr) -> !llvm.ptr, !llvm.struct<"mapper_type", (array<10 x i32>)>
+      %bounds = omp.map.bounds lower_bound(%iv : i64) upper_bound(%iv : i64) stride(%c1 : i64) start_idx(%c0 : i64)
+      %m = omp.map.info var_ptr(%field : !llvm.ptr, !llvm.array<10 x i32>) map_clauses(tofrom) capture(ByRef) bounds(%bounds) name("") -> !llvm.ptr
+      omp.yield(%m : !llvm.ptr)
+    } inclusive -> !omp.iterated<!llvm.ptr>
+    omp.declare_mapper.info map_iterated(%it : !omp.iterated<!llvm.ptr>)
+  }
+
+  llvm.func @target_data_mapper_iterator(%addr : !llvm.ptr) {
+    %map = omp.map.info var_ptr(%addr : !llvm.ptr, !llvm.struct<"mapper_type", (array<10 x i32>)>) map_clauses(tofrom) capture(ByRef) mapper(@mapper_with_iterator) name("") -> !llvm.ptr
+    omp.target_data map_entries(%map : !llvm.ptr) {}
+    llvm.return
+  }
+}
+
+// CHECK-LABEL: define void @target_data_mapper_iterator
+// CHECK: call void @__tgt_target_data_begin_mapper(ptr @{{.*}}, i64 -1, i32 1, ptr %{{.*}}, ptr %{{.*}}, ptr @.offload_sizes, ptr @.offload_maptypes, ptr @.offload_mapnames, ptr %.offload_mappers)
+
+// CHECK-LABEL: define internal void @.omp_mapper.mapper_with_iterator
+// The span accumulators live in the entry block.
+// CHECK-NEXT: entry:
+// CHECK-NEXT: %omp.iterparent.begin = alloca i64
+// CHECK-NEXT: %omp.iterparent.end = alloca i64
+//
+// Pre-pass over the iterations: min element address / max element end.
+// CHECK: store i64 -1, ptr %omp.iterparent.begin
+// CHECK: store i64 0, ptr %omp.iterparent.end
+// CHECK: omp_mapper.iterspan.body:
+// CHECK: %[[SBEGIN:.*]] = ptrtoint ptr %{{.*}} to i64
+// CHECK: %[[SEND:.*]] = add i64 %[[SBEGIN]], %{{.*}}
+// CHECK: call i64 @llvm.umin.i64(i64 %{{.*}}, i64 %[[SBEGIN]])
+// CHECK: call i64 @llvm.umax.i64(i64 %{{.*}}, i64 %[[SEND]])
+//
+// Storage-only parent spanning [min, max), pushed only if the iterator has a
+// non-zero trip count (folds to true here). The parent's begin is the span
+// start and its size the span length, not the whole variable.
+// CHECK: omp.it.cont:
+// CHECK: %[[PBEGIN:.*]] = inttoptr i64 %[[PB:.*]] to ptr
+// CHECK: %[[PSIZE:.*]] = sub i64 %{{.*}}, %[[PB]]
+// CHECK: br i1 true, label %omp.iterparent.push, label %omp.iterparent.cont
+// CHECK: omp.iterparent.push:
+// CHECK: %omp.maptype = phi i64 [ 0, %omp.type.alloc ], [ 0, %omp.type.to ], [ 0, %omp.type.from ], [ 0, %omp.type.to.else ]
+// CHECK: call void @__tgt_push_mapper_component(ptr %{{.*}}, ptr %omp.arraymap.ptrcurrent, ptr %[[PBEGIN]], i64 %[[PSIZE]], i64 %omp.maptype.with.modifiers, ptr @{{.*}})
+//
+// The component count is read after the conditional push; subtracting one
+// gives the MEMBER_OF base whether or not the parent was pushed.
+// CHECK: omp

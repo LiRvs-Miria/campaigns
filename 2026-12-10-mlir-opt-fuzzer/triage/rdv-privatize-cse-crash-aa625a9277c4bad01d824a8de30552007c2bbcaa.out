@@ -1,0 +1,14 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-aa625a9277c4bad01d824a8de30552007c2bbcaa:31:3: error: 'acc.parallel' op expected firstprivate as defining op
+  acc.parallel firstprivate(%fp : memref<i32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-aa625a9277c4bad01d824a8de30552007c2bbcaa:31:3: note: see current operation: 
+"acc.parallel"(%1) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0>}> ({
+  "acc.yield"() : () -> ()
+}) : (memref<i32>) -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-aa625a9277c4bad01d824a8de30552007c2bbcaa:48:3: error: 'acc.parallel' op expected firstprivate as defining op
+  acc.parallel firstprivate(%fp : memref<i32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-aa625a9277c4bad01d824a8de30552007c2bbcaa:48:3: note: see current operation: 
+"acc.parallel"(%1) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0>}> ({
+  "acc.yield"() : () -> ()
+}) : (memref<i32>) -> ()

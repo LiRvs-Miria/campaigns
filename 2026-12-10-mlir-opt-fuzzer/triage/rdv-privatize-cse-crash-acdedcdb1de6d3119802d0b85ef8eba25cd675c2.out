@@ -1,0 +1,21 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-acdedcdb1de6d3119802d0b85ef8eba25cd675c2:17:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.data dataOperands(%map : !llvm.ptr) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-acdedcdb1de6d3119802d0b85ef8eba25cd675c2:17:3: note: see current operation: 
+"acc.data"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (!llvm.ptr) -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-acdedcdb1de6d3119802d0b85ef8eba25cd675c2:70:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.data dataOperands(%copy : !llvm.ptr) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-acdedcdb1de6d3119802d0b85ef8eba25cd675c2:70:3: note: see current operation: 
+"acc.data"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (!llvm.ptr) -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-acdedcdb1de6d3119802d0b85ef8eba25cd675c2:106:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.data dataOperands(%map : !llvm.ptr) async(%queue : i64)
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-acdedcdb1de6d3119802d0b85ef8eba25cd675c2:106:3: note: see current operation: 
+"acc.data"(%0, %0, %1) <{asyncOperandsDeviceType = [#acc.device_type<none>], hasWaitDevnum = [false], operandSegmentSizes = array<i32: 0, 1, 1, 1>, waitOnly = [], waitOperandsDeviceType = [#acc.device_type<none>], waitOperandsSegments = array<i32: 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (i64, i64, !llvm.ptr) -> ()

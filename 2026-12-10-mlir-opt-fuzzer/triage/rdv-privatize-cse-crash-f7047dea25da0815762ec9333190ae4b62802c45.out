@@ -1,0 +1,4 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f7047dea25da0815762ec9333190ae4b62802c45:16:3: error: 'spirv.ReturnValue' op returns 1 value but enclosing function requires 0 results
+  spirv.ReturnValue %2 : vector<2xi32>
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f7047dea25da0815762ec9333190ae4b62802c45:16:3: note: see current operation: "spirv.ReturnValue"() : () -> ()

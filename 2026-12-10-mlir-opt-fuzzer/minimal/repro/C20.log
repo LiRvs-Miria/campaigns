@@ -1,0 +1,3 @@
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-4f826c35ad2dbf3309c57518837b00d4357d88e5":15:5): error: 'transform.include' op does not reference a named transform sequence
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-4f826c35ad2dbf3309c57518837b00d4357d88e5":13:3): error: expected a non-empty body block
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-4f826c35ad2dbf3309c57518837b00d4357d88e5":13:3): error: expected 'transform.yield' as terminator

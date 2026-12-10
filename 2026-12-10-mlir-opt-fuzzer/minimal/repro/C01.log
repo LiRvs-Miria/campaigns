@@ -1,0 +1,68 @@
+loc("/tmp/opencode/campaign-2026-12-10/minimal/repro/C01.seed-chunk":4:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/minimal/repro/C01.seed-chunk":11:8): error: block with no terminator, has %1 = "tensor.cast"(%0) : (tensor<32xf32>) -> tensor<?xf32>
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace and instructions to reproduce the bug.
+Stack dump:
+0.	Program arguments: /home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce --reduction-tree=test=/tmp/opencode/campaign-2026-12-10/minimal/test/C01.sh -o /tmp/opencode/campaign-2026-12-10/minimal/repro/C01.mlir /tmp/opencode/campaign-2026-12-10/minimal/repro/C01.seed-chunk
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  mlir-reduce 0x0000558f5f8d5b95
+1  mlir-reduce 0x0000558f5f8d104b
+2  mlir-reduce 0x0000558f5f8d6cea
+3  libc.so.6   0x00007fc86944bd70
+4  mlir-reduce 0x0000558f577ae3a9
+5  mlir-reduce 0x0000558f5cfb45f2
+6  mlir-reduce 0x0000558f5ce8137e
+7  mlir-reduce 0x0000558f5ce80cca
+8  mlir-reduce 0x0000558f5cf877fa
+9  mlir-reduce 0x0000558f5f6cc900
+10 mlir-reduce 0x0000558f5f6cb25b
+11 mlir-reduce 0x0000558f5f6ca5bb
+12 mlir-reduce 0x0000558f5bd282b4
+13 mlir-reduce 0x0000558f5bd26296
+14 mlir-reduce 0x0000558f5bd24c1d
+15 mlir-reduce 0x0000558f5f1c918e
+16 mlir-reduce 0x0000558f5f1ca618
+17 mlir-reduce 0x0000558f5f1d4982
+18 mlir-reduce 0x0000558f5f1d3bc4
+19 mlir-reduce 0x0000558f52935707
+20 mlir-reduce 0x0000558f529344cd
+21 mlir-reduce 0x0000558f529339f9
+22 libc.so.6   0x00007fc869435ca8
+23 libc.so.6   0x00007fc869435d65 __libc_start_main + 133
+24 mlir-reduce 0x0000558f52919e41
+UndefinedBehaviorSanitizer:DEADLYSIGNAL
+==135262==ERROR: UndefinedBehaviorSanitizer: SEGV on unknown address 0x000000000008 (pc 0x7fc86951a439 bp 0x558f6f9923b0 sp 0x558f6f992258 T135262)
+==135262==The signal is caused by a READ memory access.
+==135262==Hint: address points to the zero page.
+    #0 0x7fc86951a439 in syscall (/lib/x86_64-linux-gnu/libc.so.6+0x10e439) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #1 0x558f5f8d6d17 in SignalHandler(int, siginfo_t*, void*) Signals.cpp
+    #2 0x7fc86944bd6f  (/lib/x86_64-linux-gnu/libc.so.6+0x3fd6f) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #3 0x558f577ae3a8 in mlir::vector::TransferWriteOp::getBase() (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0x4ff43a8) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #4 0x558f5cfb45f1 in mlir::detail::VectorTransferOpInterfaceInterfaceTraits::Model<mlir::vector::TransferWriteOp>::getBase(mlir::detail::VectorTransferOpInterfaceInterfaceTraits::Concept const*, mlir::Operation*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xa7fa5f1) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #5 0x558f5ce8137d in mlir::VectorTransferOpInterface::getShapedType() (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xa6c737d) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #6 0x558f5ce80cc9 in mlir::vector::MaskOp::verify() (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xa6c6cc9) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #7 0x558f5cf877f9 in mlir::Op<mlir::vector::MaskOp, mlir::OpTrait::OneRegion, mlir::OpTrait::VariadicResults, mlir::OpTrait::ZeroSuccessors, mlir::OpTrait::AtLeastNOperands<1u>::Impl, mlir::OpTrait::SingleBlock, mlir::OpTrait::SingleBlockImplicitTerminator<mlir::vector::YieldOp>::Impl, mlir::OpTrait::NoRegionArguments, mlir::OpTrait::OpInvariants, mlir::vector::MaskingOpInterface::Trait, mlir::OpTrait::HasRecursiveMemoryEffects>::verifyInvariants(mlir::Operation*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xa7cd7f9) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #8 0x558f5f6cc8ff in (anonymous namespace)::OperationVerifier::verifyOpAndDominance(mlir::Operation&) Verifier.cpp
+    #9 0x558f5f6cb25a in (anonymous namespace)::OperationVerifier::verifyOpAndDominance(mlir::Operation&) Verifier.cpp
+    #10 0x558f5f6ca5ba in mlir::verify(mlir::Operation*, bool) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xcf105ba) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #11 0x558f5bd282b3 in mlir::Tester::isInteresting(mlir::Operation*) const (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0x956e2b3) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #12 0x558f5bd26295 in llvm::LogicalResult findOptimal<mlir::ReductionNode::iterator<(mlir::TraversalMode)0>>(mlir::ModuleOp, mlir::Region&, mlir::FrozenRewritePatternSet const&, mlir::Tester const&, bool) ReductionTreePass.cpp
+    #13 0x558f5bd24c1c in (anonymous namespace)::ReductionTreePass::runOnOperation() ReductionTreePass.cpp
+    #14 0x558f5f1c918d in mlir::detail::OpToOpPassAdaptor::run(mlir::Pass*, mlir::Operation*, mlir::AnalysisManager, bool, unsigned int) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xca0f18d) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #15 0x558f5f1ca617 in mlir::detail::OpToOpPassAdaptor::runPipeline(mlir::OpPassManager&, mlir::Operation*, mlir::AnalysisManager, bool, unsigned int, mlir::PassInstrumentor*, mlir::PassInstrumentation::PipelineParentInfo const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xca10617) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #16 0x558f5f1d4981 in mlir::PassManager::runPasses(mlir::Operation*, mlir::AnalysisManager) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xca1a981) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #17 0x558f5f1d3bc3 in mlir::PassManager::run(mlir::Operation*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0xca19bc3) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #18 0x558f52935706 in mlir::mlirReduceMain(int, char**, mlir::MLIRContext&)::$_2::operator()(std::unique_ptr<llvm::MemoryBuffer, std::default_delete<llvm::MemoryBuffer>>, llvm::raw_ostream&) const MlirReduceMain.cpp
+    #19 0x558f529344cc in mlir::mlirReduceMain(int, char**, mlir::MLIRContext&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0x17a4cc) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #20 0x558f529339f8 in main (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0x1799f8) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+    #21 0x7fc869435ca7  (/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #22 0x7fc869435d64 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #23 0x558f52919e40 in _start (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-reduce+0x15fe40) (BuildId: 56fd7d6c5544d96718d536c7fc9aca5750448b57)
+
+==135262==Register values:
+rax = 0x0000000000000000  rbx = 0x000000000002105e  rcx = 0x00007fc86951a439  rdx = 0x000000000000000b  
+rdi = 0x000000000002105e  rsi = 0x000000000002105e  rbp = 0x0000558f6f9923b0  rsp = 0x0000558f6f992258  
+ r8 = 0x0000000100000020   r9 = 0x0000000100000020  r10 = 0x0000558f6f9924f0  r11 = 0x0000000000000246  
+r12 = 0x0000558f6f9924f0  r13 = 0x0000000000000000  r14 = 0x0000558f62d25030  r15 = 0x000000000000000b  
+UndefinedBehaviorSanitizer can not provide additional info.
+SUMMARY: UndefinedBehaviorSanitizer: SEGV (/lib/x86_64-linux-gnu/libc.so.6+0x10e439) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5) in syscall
+==135262==ABORTING

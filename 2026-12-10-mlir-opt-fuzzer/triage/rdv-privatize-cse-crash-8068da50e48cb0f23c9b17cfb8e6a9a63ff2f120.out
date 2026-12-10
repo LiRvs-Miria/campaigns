@@ -1,0 +1,21 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8068da50e48cb0f23c9b17cfb8e6a9a63ff2f120:14:3: error: expected three operations in atomic.capture region (one terminator, and two atomic ops)
+  omp.atomic.capture memory_order(relaxed) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8068da50e48cb0f23c9b17cfb8e6a9a63ff2f120:14:3: note: see current operation: 
+"omp.atomic.capture"() <{memory_order = #omp.memoryorderkind<relaxed>}> ({
+  "omp.terminator"() : () -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8068da50e48cb0f23c9b17cfb8e6a9a63ff2f120:39:3: error: expected three operations in atomic.capture region (one terminator, and two atomic ops)
+  omp.atomic.capture memory_order(relaxed) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8068da50e48cb0f23c9b17cfb8e6a9a63ff2f120:39:3: note: see current operation: 
+"omp.atomic.capture"() <{memory_order = #omp.memoryorderkind<relaxed>}> ({
+  "omp.terminator"() : () -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8068da50e48cb0f23c9b17cfb8e6a9a63ff2f120:67:3: error: expected three operations in atomic.capture region (one terminator, and two atomic ops)
+  omp.atomic.capture memory_order(relaxed) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8068da50e48cb0f23c9b17cfb8e6a9a63ff2f120:67:3: note: see current operation: 
+"omp.atomic.capture"() <{fail_only, memory_order = #omp.memoryorderkind<relaxed>}> ({
+  "omp.terminator"() : () -> ()
+}) : () -> ()

@@ -1,0 +1,16 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-17b1fed650a26256c76a92ecc3a1926dfef3086d:4:3: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+  wasmssa.func @func_0() -> f32 {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-17b1fed650a26256c76a92ecc3a1926dfef3086d:4:3: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> f32, sym_name = "func_0"}> ({
+  %0 = "wasmssa.const"() <{value = 2.240000e+00 : f64}> : () -> f64
+  %1 = "wasmssa.demote"(%0) : (f64) -> f32
+  "wasmssa.return"(%1) : (f32) -> ()
+}) : () -> ()
+module {
+  wasmssa.func @func_0() {
+    %0 = wasmssa.const 2.240000e+00 : f64
+    wasmssa.return
+  }
+}
+

@@ -1,0 +1,267 @@
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":13:8): error: 'llvm.call' op 'foo' does not reference a symbol in the current scope
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":25:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %15 = "llvm.load"(%14) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":51:3): error: block with no terminator, has "llvm.store"(%21, %14) <{ordering = 0 : i64}> : (i32, !llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %15 = "llvm.load"(%14) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":56:9): error: block with no terminator, has %24 = "llvm.getelementptr"(%23, %0) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":51:3): error: block with no terminator, has "llvm.store"(%21, %14) <{ordering = 0 : i64}> : (i32, !llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %15 = "llvm.load"(%14) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":40:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":25:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":56:9): error: block with no terminator, has %24 = "llvm.getelementptr"(%23, %0) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":56:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":50:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %15 = "llvm.load"(%14) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %14 = "llvm.getelementptr"(%13, %11, %10) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":25:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %14 = "llvm.getelementptr"(%13, %11, %10) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: block with no terminator, has %17 = "llvm.getelementptr"(%13, %7, %6) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 3>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %14 = "llvm.getelementptr"(%13, %11, %10) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":57:3): error: block with no terminator, has "llvm.store"(%23, %21) <{ordering = 0 : i64}> : (!llvm.ptr, !llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":58:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":56:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %13 = "llvm.load"(%12) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":25:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %13 = "llvm.load"(%12) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":39:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":57:3): error: block with no terminator, has "llvm.store"(%21, %19) <{ordering = 0 : i64}> : (!llvm.ptr, !llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":58:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: block with no terminator, has %15 = "llvm.getelementptr"(%11, %5, %4) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 3>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %13 = "llvm.load"(%12) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":39:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":48:9): error: block with no terminator, has %17 = "llvm.zext"(%13) : (i32) -> i64
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":56:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %12 = "llvm.getelementptr"(%11, %9, %8) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %18 = "llvm.getelementptr"(%16, %17) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %12 = "llvm.getelementptr"(%11, %9, %8) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %12 = "llvm.getelementptr"(%11, %9, %8) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %20 = "llvm.load"(%19) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %18 = "llvm.getelementptr"(%16, %17) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":40:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":60:9): error: block with no terminator, has %22 = "llvm.load"(%21) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %20 = "llvm.load"(%19) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %11 = "llvm.getelementptr"(%10, %8, %7) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %17 = "llvm.getelementptr"(%15, %16) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %11 = "llvm.getelementptr"(%10, %8, %7) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: block with no terminator, has %11 = "llvm.getelementptr"(%10, %8, %7) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 0>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %19 = "llvm.load"(%18) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %17 = "llvm.getelementptr"(%15, %16) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":40:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":60:9): error: block with no terminator, has %21 = "llvm.load"(%20) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %19 = "llvm.load"(%18) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %11 = "llvm.load"(%10) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %16 = "llvm.getelementptr"(%14, %15) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %11 = "llvm.load"(%10) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":39:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %18 = "llvm.load"(%17) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %16 = "llvm.getelementptr"(%14, %15) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %11 = "llvm.load"(%10) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":60:9): error: block with no terminator, has %20 = "llvm.load"(%19) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %18 = "llvm.load"(%17) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":39:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: block with no terminator, has %12 = "llvm.icmp"(%11, %4) <{predicate = 6 : i64}> : (i32, i32) -> i1
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":44:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":58:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %16 = "llvm.getelementptr"(%14, %15) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %10 = "llvm.load"(%9) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %15 = "llvm.getelementptr"(%13, %14) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %10 = "llvm.load"(%9) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %17 = "llvm.load"(%16) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %15 = "llvm.getelementptr"(%13, %14) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":40:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %10 = "llvm.load"(%9) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":60:9): error: block with no terminator, has %19 = "llvm.load"(%18) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %17 = "llvm.load"(%16) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":40:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: block with no terminator, has %11 = "llvm.icmp"(%10, %4) <{predicate = 6 : i64}> : (i32, i32) -> i1
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":44:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":44:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":25:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: block with no terminator, has %11 = "llvm.icmp"(%10, %4) <{predicate = 6 : i64}> : (i32, i32) -> i1
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":44:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":47:9): error: block with no terminator, has %13 = "llvm.load"(%12) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: block with no terminator, has %11 = "llvm.icmp"(%10, %4) <{predicate = 6 : i64}> : (i32, i32) -> i1
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":25:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":25:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":44:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: block with no terminator, has %11 = "llvm.icmp"(%10, %4) <{predicate = 6 : i64}> : (i32, i32) -> i1
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":48:9): error: block with no terminator, has %14 = "llvm.zext"(%10) : (i32) -> i64
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: block with no terminator, has %16 = "llvm.getelementptr"(%8, %1, %0) <{elem_type = !llvm.array<1 x struct<"struct.va_list", (i32, i32, ptr, ptr)>>, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648, -2147483648, 2>}> : (!llvm.ptr, i64, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":60:9): error: block with no terminator, has %19 = "llvm.load"(%18) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":62:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":39:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":44:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":47:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %15 = "llvm.getelementptr"(%13, %14) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %17 = "llvm.load"(%16) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":58:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":61:3): error: block with no terminator, has "llvm.intr.vaend"(%8) : (!llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %10 = "llvm.load"(%9) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %15 = "llvm.getelementptr"(%13, %14) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %10 = "llvm.load"(%9) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":39:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: block with no terminator, has %10 = "llvm.load"(%9) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %17 = "llvm.load"(%16) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %15 = "llvm.getelementptr"(%13, %14) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":39:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: block with no terminator, has %11 = "llvm.icmp"(%10, %4) <{predicate = 6 : i64}> : (i32, i32) -> i1
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":44:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":58:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: block with no terminator, has %15 = "llvm.getelementptr"(%13, %14) <{elem_type = i8, noWrapFlags = 0 : i32, rawConstantIndices = array<i32: -2147483648>}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":25:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: block with no terminator, has %17 = "llvm.load"(%16) <{ordering = 0 : i64}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":54:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":46:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":39:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":41:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":42:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":47:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":43:9): error: block with no terminator, has %11 = "llvm.icmp"(%10, %4) <{predicate = 6 : i64}> : (i32, i32) -> i1
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":52:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":49:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":58:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":55:9): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":60:9): error: block with no terminator, has %19 = "llvm.load"(%18) <{ordering = 0 : i64}> : (!llvm.ptr) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":62:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":9:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":11:8): error: block with no terminator, has %1 = "llvm.mlir.constant"() <{value = 2 : i32}> : () -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":13:8): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":12:8): error: block with no terminator, has %2 = "llvm.mlir.constant"() <{value = 1 : i32}> : () -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":13:8): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":13:8): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":13:8): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":13:8): error: block with no terminator, has %3 = "llvm.call"(%2, %1, %0) <{CConv = #llvm.cconv<ccc>, TailCallKind = #llvm.tailcallkind<none>, callee = @foo, fastmathFlags = #llvm.fastmath<none>, op_bundle_sizes = array<i32>, operandSegmentSizes = array<i32: 3, 0>, var_callee_type = !llvm.func<i32 (i32, ...)>}> : (i32, i32, i32) -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5dcfcd892e30634bfa1e64172d290d4f1638f948":14:3): error: null operand found

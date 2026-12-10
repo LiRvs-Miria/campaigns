@@ -1,0 +1,7 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-cdb6fde7f06f008872fb079937f8df088cf32ccd:11:7: error: 'omp.wsloop' op loop wrapper does not contain exactly one nested op
+      omp.wsloop {
+      ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-cdb6fde7f06f008872fb079937f8df088cf32ccd:11:7: note: see current operation: 
+"omp.wsloop"() <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0>}> ({
+^bb0:
+}) : () -> ()

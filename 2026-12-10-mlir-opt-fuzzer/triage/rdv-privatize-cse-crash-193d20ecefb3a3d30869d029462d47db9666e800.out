@@ -1,0 +1,6 @@
+module attributes {omp.target_triples = ["amdgcn-amd-amdhsa"]} {
+  llvm.func @launch_() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

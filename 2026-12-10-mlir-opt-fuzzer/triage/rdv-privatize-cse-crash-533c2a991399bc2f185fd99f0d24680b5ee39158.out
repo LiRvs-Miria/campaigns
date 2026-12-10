@@ -1,0 +1,9 @@
+module {
+  llvm.func @caller_() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+  llvm.func @callee_() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

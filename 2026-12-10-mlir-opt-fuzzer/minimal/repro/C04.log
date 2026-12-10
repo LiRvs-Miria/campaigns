@@ -1,0 +1,32 @@
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":46:11): error: 'acc.private' op expected symbol reference @privatization_memref_dyn to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":61:11): error: 'acc.private' op expected symbol reference @privatization_memref_destroy_reads to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":75:11): error: 'acc.private' op expected symbol reference @privatization_memref_i32 to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":61:11): error: 'acc.private' op expected symbol reference @privatization_memref_destroy_reads to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":75:11): error: 'acc.private' op expected symbol reference @privatization_memref_i32 to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":46:11): error: 'acc.private' op expected symbol reference @privatization_memref_dyn to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":46:11): error: 'acc.private' op expected symbol reference @privatization_memref_dyn to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":46:11): error: 'acc.private' op expected symbol reference @privatization_memref_dyn to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":46:11): error: 'acc.private' op expected symbol reference @privatization_memref_dyn to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":46:11): error: 'acc.private' op expected symbol reference @privatization_memref_dyn to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":43:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":45:12): error: block with no terminator, has %1 = "arith.constant"() <{value = 1336 : i32}> : () -> i32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":48:5): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":46:11): error: block with no terminator, has %2 = "acc.private"(%arg0) <{dataClause = #acc.data_clause<acc_private>, implicit = true, modifiers = #acc.data_clause_modifier<none>, name = "t", operandSegmentSizes = array<i32: 1, 0, 0, 0>, recipe = @privatization_memref_dyn, structured = true, varType = i32}> : (memref<?xi32>) -> memref<?xi32>
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":47:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":48:5): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":48:5): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":47:3): error: block with no terminator, has 
+"acc.parallel"(%2) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0>}> ({
+  "memref.store"(%1, %2, %0) : (i32, memref<?xi32>, index) -> ()
+  "acc.yield"() : () -> ()
+}) : (memref<?xi32>) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":47:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":48:5): error: block with no terminator, has "memref.store"(%1, %2, %0) : (i32, memref<?xi32>, index) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":5:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":8:10): error: block with no terminator, has %1 = "memref.dim"(%arg2, %0) : (memref<?xi32>, index) -> index
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":9:8): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":9:8): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":8:10): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":9:8): error: block with no terminator, has %2 = "memref.alloca"(%1) <{operandSegmentSizes = array<i32: 1, 0>}> : (index) -> memref<?xi32>
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":10:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-1b1e904ca1dd58e6e1983d15f03a8d0fe5e96e64":5:1): error: empty block: expect at least a terminator

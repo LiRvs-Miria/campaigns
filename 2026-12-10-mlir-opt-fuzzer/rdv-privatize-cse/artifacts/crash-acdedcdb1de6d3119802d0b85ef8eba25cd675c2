@@ -1,0 +1,115 @@
+// RUN: mlir-opt %s -acc-to-llvm -split-input-file | FileCheck %s
+
+// A structured data region with a prepared map entry becomes a begin/end pair
+// of runtime mapping calls. The map flags and size are taken from acc.map_info.
+// CHECK-LABEL: llvm.func @data_copy
+// CHECK-NOT: acc.data
+// CHECK-NOT: acc.map_info
+// CHECK-DAG: %[[TOFROM:.*]] = llvm.mlir.constant(3 : i64) : i64
+// CHECK-DAG: %[[SIZE:.*]] = llvm.mlir.constant(40 : i64) : i64
+// CHECK: llvm.call @__tgt_acc_data_begin
+// CHECK: llvm.call @__tgt_acc_data_end
+func.func @data_copy(%arg0: !llvm.ptr) {
+  %size = arith.constant 40 : i64
+  %map = acc.map_info varPtr(%arg0 : !llvm.ptr) varType(f32)
+      size(%size : i64) elementSize(4) name("a")
+      descKind(none) mapFlags(to, from) -> !llvm.ptr
+  acc.data dataOperands(%map : !llvm.ptr) {
+    acc.terminator
+  }
+  return
+}
+
+// -----
+
+// Enter and exit data use the unstructured runtime entry points.
+// CHECK-LABEL: llvm.func @enter_exit
+// CHECK: llvm.call @__tgt_acc_data_enter
+// CHECK: llvm.call @__tgt_acc_data_exit
+func.func @enter_exit(%arg0: !llvm.ptr) {
+  %size = arith.constant 4 : i64
+  %in = acc.map_info varPtr(%arg0 : !llvm.ptr) varType(i32)
+      size(%size : i64) elementSize(4) name("n")
+      descKind(none) mapFlags(to) -> !llvm.ptr
+  acc.enter_data dataOperands(%in : !llvm.ptr)
+  %out = acc.map_info varPtr(%arg0 : !llvm.ptr) varType(i32)
+      size(%size : i64) elementSize(4) name("n")
+      descKind(none) mapFlags(from) -> !llvm.ptr
+  acc.exit_data dataOperands(%out : !llvm.ptr)
+  return
+}
+
+// -----
+
+// Update device uses the update runtime entry point.
+// CHECK-LABEL: llvm.func @update_device
+// CHECK: llvm.call @__tgt_acc_data_update
+func.func @update_device(%arg0: !llvm.ptr) {
+  %size = arith.constant 4 : i64
+  %map = acc.map_info varPtr(%arg0 : !llvm.ptr) varType(i32)
+      size(%size : i64) elementSize(4)
+      descKind(none) mapFlags(to) -> !llvm.ptr
+  acc.update dataOperands(%map : !llvm.ptr)
+  return
+}
+
+// -----
+
+// Data-clause operations can be lowered directly when map_info preparation is
+// not needed. Their clause semantics are packed into the same runtime arrays.
+// CHECK-LABEL: llvm.func @data_clause_ops
+// CHECK-NOT: acc.copyin
+// CHECK-NOT: acc.copyout
+// CHECK-DAG: %[[TOFROM:.*]] = llvm.mlir.constant(3 : i64) : i64
+// CHECK-DAG: %[[SIZE:.*]] = llvm.mlir.constant(8 : i64) : i64
+// CHECK: llvm.call @__tgt_acc_data_begin
+// CHECK: llvm.call @__tgt_acc_data_end
+func.func @data_clause_ops(%arg0: !llvm.ptr) {
+  %copy = acc.copyin varPtr(%arg0 : !llvm.ptr) varType(f64)
+      dataClause(acc_copy) name("a") -> !llvm.ptr
+  acc.data dataOperands(%copy : !llvm.ptr) {
+    acc.terminator
+  }
+  acc.copyout accPtr(%copy : !llvm.ptr) to varPtr(%arg0 : !llvm.ptr)
+      varType(f64) dataClause(acc_copy) name("a")
+  return
+}
+
+// -----
+
+// CHECK-LABEL: llvm.func @update_clause_op
+// CHECK-NOT: acc.update_device
+// CHECK: llvm.call @__tgt_acc_data_update
+func.func @update_clause_op(%arg0: !llvm.ptr) {
+  %device = acc.update_device varPtr(%arg0 : !llvm.ptr) varType(i32)
+      name("n") -> !llvm.ptr
+  acc.update dataOperands(%device : !llvm.ptr)
+  return
+}
+
+// -----
+
+// An async clause names the queue the mapping calls run on, and a wait clause
+// makes them wait for the queues it names first. The wait is not part of the
+// data region, so it is emitted once, before the region is entered.
+// CHECK-LABEL: llvm.func @data_async_wait
+// CHECK: %[[QUEUE:.*]] = llvm.mlir.constant(2 : i64) : i64
+// CHECK: llvm.call @__tgt_acc_wait({{.*}}, %[[QUEUE]])
+// CHECK: llvm.call @__tgt_acc_data_begin({{.*}}, %[[QUEUE]])
+// CHECK: llvm.call @__tgt_acc_data_end({{.*}}, %[[QUEUE]])
+func.func @data_async_wait(%arg0: !llvm.ptr) {
+  %queue = arith.constant 2 : i64
+  %size = arith.constant 40 : i64
+  %map = acc.map_info varPtr(%arg0 : !llvm.ptr) varType(f32)
+      size(%size : i64) elementSize(4) name("a")
+      descKind(none) mapFlags(to, from) -> !llvm.ptr
+  acc.data dataOperands(%map : !llvm.ptr) async(%queue : i64)
+      wait({%queue : i64}) {
+    acc.terminator
+  }
+  return
+}
+
+// -----
+
+// An async clause can be given once pe

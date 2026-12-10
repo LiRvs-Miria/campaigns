@@ -1,0 +1,4 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-56373a4cb3751e0c1821db96c5ba12fedb5950c0:48:5: error: null operand found
+    llvm.return %6 : i32
+    ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-56373a4cb3751e0c1821db96c5ba12fedb5950c0:48:5: note: see current operation: "llvm.return"(<<NULL VALUE>>) : (<<NULL TYPE>>) -> ()

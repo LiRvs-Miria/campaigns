@@ -1,0 +1,16 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-ff0e8b5800d68f66405a1565671250e4ca64fcb3:24:3: error: 'spirv.ReturnValue' op returns 1 value but enclosing function requires 0 results
+  spirv.ReturnValue %0 : i32
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-ff0e8b5800d68f66405a1565671250e4ca64fcb3:24:3: note: see current operation: "spirv.ReturnValue"() : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-ff0e8b5800d68f66405a1565671250e4ca64fcb3:36:3: error: 'spirv.ReturnValue' op returns 1 value but enclosing function requires 0 results
+  spirv.ReturnValue %0 : f32
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-ff0e8b5800d68f66405a1565671250e4ca64fcb3:36:3: note: see current operation: "spirv.ReturnValue"() : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-ff0e8b5800d68f66405a1565671250e4ca64fcb3:48:3: error: 'spirv.ReturnValue' op returns 1 value but enclosing function requires 0 results
+  spirv.ReturnValue %0 : f32
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-ff0e8b5800d68f66405a1565671250e4ca64fcb3:48:3: note: see current operation: "spirv.ReturnValue"() : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-ff0e8b5800d68f66405a1565671250e4ca64fcb3:60:3: error: 'spirv.ReturnValue' op returns 1 value but enclosing function requires 0 results
+  spirv.ReturnValue %0 : i32
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-ff0e8b5800d68f66405a1565671250e4ca64fcb3:60:3: note: see current operation: "spirv.ReturnValue"() : () -> ()

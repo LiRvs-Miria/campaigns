@@ -1,0 +1,4 @@
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-868e710dbcf9d9e599bf0cc434dd321996c4e4ee:56:3: error: branch has 1 operands for successor #0, but target block has 0
+  cf.cond_br %arg0, ^bb40(%arg0 : i1), ^bb40(%arg1 : i1)
+  ^
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-868e710dbcf9d9e599bf0cc434dd321996c4e4ee:56:3: note: see current operation: "cf.cond_br"(%arg0, %arg0)[^bb1, ^bb1] <{operandSegmentSizes = array<i32: 1, 1, 0>}> : (i1, i1) -> ()

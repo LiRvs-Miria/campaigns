@@ -1,0 +1,27 @@
+module {
+  omp.declare_reduction "private" @add_i32 : i32 init {
+  ^bb0(%arg0: i32):
+    %0 = llvm.mlir.constant(0 : i32) : i32
+    omp.yield(%0 : i32)
+  } combiner {
+  ^bb0(%arg0: i32, %arg1: i32):
+    %0 = llvm.add %arg0, %arg1 : i32
+    omp.yield(%0 : i32)
+  }
+  llvm.func @target_inreduction() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+  omp.declare_reduction "private" @add_i32_as1 : i32 init {
+  ^bb0(%arg0: i32):
+    %0 = llvm.mlir.constant(0 : i32) : i32
+    omp.yield(%0 : i32)
+  } combiner {
+  ^bb0(%arg0: i32, %arg1: i32):
+    %0 = llvm.add %arg0, %arg1 : i32
+    omp.yield(%0 : i32)
+  }
+  llvm.func @target_inreduction_as1() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

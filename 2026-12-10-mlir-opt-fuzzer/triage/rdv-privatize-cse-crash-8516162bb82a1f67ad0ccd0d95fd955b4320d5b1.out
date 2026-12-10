@@ -1,0 +1,12 @@
+module {
+  llvm.func @map_name_from_attr() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+  llvm.func @map_name_from_nameloc() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+  llvm.func @map_name_unknown() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

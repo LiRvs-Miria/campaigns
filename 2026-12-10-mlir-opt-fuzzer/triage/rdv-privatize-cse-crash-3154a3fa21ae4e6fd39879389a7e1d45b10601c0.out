@@ -1,0 +1,55 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3154a3fa21ae4e6fd39879389a7e1d45b10601c0:3:1: error: 'wasmssa.global' op Wasm symbols do not support private visibility
+wasmssa.global @global_i32 i32 mutable : {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3154a3fa21ae4e6fd39879389a7e1d45b10601c0:3:1: note: see current operation: 
+"wasmssa.global"() <{isMutable, sym_name = "global_i32", type = i32}> ({
+  %0 = "wasmssa.const"() <{value = 10 : i32}> : () -> i32
+  "wasmssa.return"(%0) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3154a3fa21ae4e6fd39879389a7e1d45b10601c0:8:1: error: 'wasmssa.global' op Wasm symbols do not support private visibility
+wasmssa.global @global_f64 f64 mutable : {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3154a3fa21ae4e6fd39879389a7e1d45b10601c0:8:1: note: see current operation: 
+"wasmssa.global"() <{isMutable, sym_name = "global_f64", type = f64}> ({
+  %0 = "wasmssa.const"() <{value = 3.140000e+00 : f64}> : () -> f64
+  "wasmssa.return"(%0) : (f64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3154a3fa21ae4e6fd39879389a7e1d45b10601c0:14:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @set_global_i32() {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3154a3fa21ae4e6fd39879389a7e1d45b10601c0:14:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = () -> (), sym_name = "set_global_i32"}> ({
+  %0 = "wasmssa.const"() <{value = 42 : i32}> : () -> i32
+  "wasmssa.global_set"(%0) <{global = @global_i32}> : (i32) -> ()
+  "wasmssa.return"() : () -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3154a3fa21ae4e6fd39879389a7e1d45b10601c0:26:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @set_global_f64() {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-3154a3fa21ae4e6fd39879389a7e1d45b10601c0:26:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = () -> (), sym_name = "set_global_f64"}> ({
+  %0 = "wasmssa.const"() <{value = 2.500000e-01 : f64}> : () -> f64
+  "wasmssa.global_set"(%0) <{global = @global_f64}> : (f64) -> ()
+  "wasmssa.return"() : () -> ()
+}) : () -> ()
+module {
+  wasmssa.global @global_i32 i32 mutable : {
+    %0 = wasmssa.const 10 : i32
+    wasmssa.return %0 : i32
+  }
+  wasmssa.global @global_f64 f64 mutable : {
+    %0 = wasmssa.const 3.140000e+00 : f64
+    wasmssa.return %0 : f64
+  }
+  wasmssa.func exported @set_global_i32() {
+    %0 = wasmssa.const 42 : i32
+    wasmssa.global_set @global_i32 to %0 : i32
+    wasmssa.return
+  }
+  wasmssa.func exported @set_global_f64() {
+    %0 = wasmssa.const 2.500000e-01 : f64
+    wasmssa.global_set @global_f64 to %0 : f64
+    wasmssa.return
+  }
+}
+

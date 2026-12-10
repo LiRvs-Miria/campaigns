@@ -1,0 +1,14 @@
+module attributes {dlti.dl_spec = #dlti.dl_spec<"dlti.alloca_memory_space" = 5 : ui32>, llvm.target_triple = "amdgcn-amd-amdhsa", omp.is_target_device = true} {
+  llvm.func @_QQmain() attributes {fir.bindc_name = "main", sym_visibility = "private"} {
+    llvm.return
+  }
+  llvm.func @teams_equiv() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+  llvm.mlir.global internal @global_a() {addr_space = 0 : i32, sym_visibility = "private"} : i32
+  llvm.mlir.global internal @global_any() {addr_space = 0 : i32, sym_visibility = "private"} : i32
+  llvm.mlir.global internal @global_host() {addr_space = 0 : i32, sym_visibility = "private"} : i32
+  llvm.mlir.global internal @global_nohost() {addr_space = 0 : i32, sym_visibility = "private"} : i32
+  llvm.mlir.global internal @global_teams() {addr_space = 0 : i32, sym_visibility = "private"} : i32
+}
+

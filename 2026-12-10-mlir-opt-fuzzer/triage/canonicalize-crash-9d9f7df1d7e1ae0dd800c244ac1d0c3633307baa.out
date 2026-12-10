@@ -1,0 +1,9 @@
+/tmp/opencode/campaign-2026-12-10/canonicalize/artifacts/crash-9d9f7df1d7e1ae0dd800c244ac1d0c3633307baa:39:8: error: 'vector.mask' op expects only one operation to mask
+  %2 = vector.mask %m0 { vector.transfer_write %val, %1[%idx] : vector<16xf32>, tensor<?xf32> } : vector<16xi1> -> tensor<?xf32>
+       ^
+/tmp/opencode/campaign-2026-12-10/canonicalize/artifacts/crash-9d9f7df1d7e1ae0dd800c244ac1d0c3633307baa:39:8: note: see current operation: 
+%1 = "vector.mask"(%arg2) ({
+  %5 = "vector.transfer_write"(%arg0, %0, %arg1) <{in_bounds = [false], operandSegmentSizes = array<i32: 1, 1, 1, 0>, permutation_map = affine_map<(d0) -> (d0)>}> : (vector<16xf32>, tensor<32xf32>, index) -> tensor<32xf32>
+  %6 = "tensor.cast"(%5) : (tensor<32xf32>) -> tensor<?xf32>
+  "vector.yield"(%6) : (tensor<?xf32>) -> ()
+}) : (vector<16xi1>) -> tensor<?xf32>

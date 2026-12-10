@@ -1,0 +1,87 @@
+// RUN: mlir-opt %s -acc-to-llvm -split-input-file | FileCheck %s
+
+// Data runtime argument emission preserves every dialect map flag.
+// CHECK-LABEL: llvm.func @all_map_flags
+// CHECK: %[[FLAGS:.*]] = llvm.mlir.constant(8384475 : i64) : i64
+// CHECK: llvm.store %[[FLAGS]], %{{.*}} : i64, !llvm.ptr
+// CHECK: llvm.call @__tgt_acc_data_enter
+func.func @all_map_flags(%arg0: !llvm.ptr) {
+  %size = arith.constant 4 : i64
+  %map = acc.map_info varPtr(%arg0 : !llvm.ptr) varType(i32)
+      size(%size : i64) elementSize(4)
+      descKind(none)
+      mapFlags(to, from, delete, ptr_and_obj, return_param, private, literal,
+               implicit,
+               devptr, managed_devptr, no_create, gang_private,
+               worker_private, vector_private, init_zero, device_resident,
+               if_present, present, descriptor, reduction) -> !llvm.ptr
+  acc.enter_data dataOperands(%map : !llvm.ptr)
+  return
+}
+
+// -----
+
+// A normal delete decrements the dynamic reference count and therefore does
+// not force unmapping. Finalize adds DELETE while retaining FROM for copyout.
+// CHECK-LABEL: llvm.func @delete_and_finalize
+// CHECK: %[[SIZE0:.*]] = llvm.mlir.constant(4 : i64) : i64
+// CHECK-NEXT: %[[NONE:.*]] = llvm.mlir.constant(0 : i64) : i64
+// CHECK: llvm.store %[[NONE]], %{{.*}} : i64, !llvm.ptr
+// CHECK: llvm.call @__tgt_acc_data_exit
+// CHECK: %[[SIZE1:.*]] = llvm.mlir.constant(4 : i64) : i64
+// CHECK-NEXT: %[[FROM_DELETE:.*]] = llvm.mlir.constant(10 : i64) : i64
+// CHECK: llvm.store %[[FROM_DELETE]], %{{.*}} : i64, !llvm.ptr
+// CHECK: llvm.call @__tgt_acc_data_exit
+func.func @delete_and_finalize(%arg0: !llvm.ptr) {
+  %delete = acc.getdeviceptr varPtr(%arg0 : !llvm.ptr) varType(i32)
+      dataClause(acc_delete) structured(false) -> !llvm.ptr
+  acc.exit_data dataOperands(%delete : !llvm.ptr)
+  acc.delete accPtr(%delete : !llvm.ptr) dataClause(acc_delete)
+      structured(false)
+
+  %copyout = acc.getdeviceptr varPtr(%arg0 : !llvm.ptr) varType(i32)
+      dataClause(acc_copyout) structured(false) -> !llvm.ptr
+  acc.exit_data dataOperands(%copyout : !llvm.ptr) finalize
+  acc.copyout accPtr(%copyout : !llvm.ptr) to varPtr(%arg0 : !llvm.ptr)
+      varType(i32) dataClause(acc_copyout) structured(false)
+  return
+}
+
+// -----
+
+// Clause operations derive the same map flags as prepared map_info operations.
+// A zero-initialized create carries INIT_ZERO, and reduction carries TO, FROM,
+// IMPLICIT, and REDUCTION through both calls of a structured data region.
+// CHECK-LABEL: llvm.func @clause_map_flags
+// CHECK-DAG: %[[ZERO:.*]] = llvm.mlir.constant(131072 : i64) : i64
+// CHECK-DAG: llvm.store %[[ZERO]], %{{.*}} : i64, !llvm.ptr
+// CHECK-DAG: %[[REDUCTION:.*]] = llvm.mlir.constant(4194819 : i64) : i64
+// CHECK-DAG: llvm.store %[[REDUCTION]], %{{.*}} : i64, !llvm.ptr
+// CHECK: llvm.call @__tgt_acc_data_begin
+// CHECK: %[[REDUCTION_END:.*]] = llvm.mlir.constant(4194819 : i64) : i64
+// CHECK: llvm.store %[[REDUCTION_END]], %{{.*}} : i64, !llvm.ptr
+// CHECK: llvm.call @__tgt_acc_data_end
+func.func @clause_map_flags(%arg0: !llvm.ptr, %arg1: !llvm.ptr) {
+  %zero = acc.create varPtr(%arg0 : !llvm.ptr) varType(i32)
+      dataClause(acc_create_zero) -> !llvm.ptr
+  %reduction = acc.copyin varPtr(%arg1 : !llvm.ptr) varType(i32)
+      dataClause(acc_reduction) implicit(true) -> !llvm.ptr
+  acc.data dataOperands(%zero, %reduction : !llvm.ptr, !llvm.ptr) {
+    acc.terminator
+  }
+  acc.delete accPtr(%zero : !llvm.ptr) dataClause(acc_create_zero)
+  acc.copyout accPtr(%reduction : !llvm.ptr) to varPtr(%arg1 : !llvm.ptr)
+      varType(i32) dataClause(acc_reduction) implicit(true)
+  return
+}
+
+// -----
+
+// ifPresent is a property of the update construct and applies to each of its
+// mappings in addition to the direction stated by its clause.
+// CHECK-LABEL: llvm.func @update_if_present
+// CHECK: %[[TO_PRESENT:.*]] = llvm.mlir.constant(524289 : i64) : i64
+// CHECK: llvm.store %[[TO_PRESENT]], %{{.*}} : i64, !llvm.ptr
+// CHECK: llvm.call @__tgt_acc_data_update
+// CHECK: %[[FROM_PRESENT:.*]] = llvm.mlir.constant(524290 : i64) : i64
+// CHECK: llvm.store %[[FROM_P

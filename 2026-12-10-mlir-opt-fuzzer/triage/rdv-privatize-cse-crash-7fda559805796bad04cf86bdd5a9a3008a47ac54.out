@@ -1,0 +1,13 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-7fda559805796bad04cf86bdd5a9a3008a47ac54:4:1: error: 'wasmssa.table' op Wasm symbols do not support private visibility
+wasmssa.table exported @tab0 !wasmssa<tabletype !wasmssa.externref [0:65536]>
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-7fda559805796bad04cf86bdd5a9a3008a47ac54:4:1: note: see current operation: "wasmssa.table"() <{exported, sym_name = "tab0", type = !wasmssa<tabletype !wasmssa.externref [0: 65536]>}> : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-7fda559805796bad04cf86bdd5a9a3008a47ac54:7:1: error: 'wasmssa.table' op Wasm symbols do not support private visibility
+wasmssa.table @tab1 !wasmssa<tabletype !wasmssa.funcref [348:]>
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-7fda559805796bad04cf86bdd5a9a3008a47ac54:7:1: note: see current operation: "wasmssa.table"() <{sym_name = "tab1", type = !wasmssa<tabletype !wasmssa.funcref [348:]>}> : () -> ()
+module {
+  wasmssa.table exported @tab0 !wasmssa<tabletype !wasmssa.externref [0: 65536]>
+  wasmssa.table @tab1 !wasmssa<tabletype !wasmssa.funcref [348:]>
+}
+

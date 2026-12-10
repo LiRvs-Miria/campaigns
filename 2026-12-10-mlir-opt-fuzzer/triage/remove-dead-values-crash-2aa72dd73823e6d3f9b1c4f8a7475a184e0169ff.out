@@ -1,0 +1,7 @@
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff:21:5: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+    acc.data if(%arg1) dataOperands(%0 : !llvm.ptr) {
+    ^
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff:21:5: note: see current operation: 
+"acc.data"(%0, %1) <{operandSegmentSizes = array<i32: 1, 0, 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (i1, !llvm.ptr) -> ()

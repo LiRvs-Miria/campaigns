@@ -1,0 +1,6 @@
+module attributes {llvm.target_triple = "x86_64-unknown-linux-gnu", omp.is_gpu = false, omp.is_target_device = false, omp.target_triples = ["amdgcn-amd-amdhsa"]} {
+  llvm.func @_QQmain() attributes {fir.bindc_name = "main", sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

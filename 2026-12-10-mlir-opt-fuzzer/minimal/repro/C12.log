@@ -1,0 +1,15 @@
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":98:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":101:3): error: block with no terminator, has %1 = "memref.load"(%arg0) {tag = "acc_host_before"} : (memref<f32>) -> f32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":103:3): error: block with no terminator, has 
+"acc.host_data"(%0) <{operandSegmentSizes = array<i32: 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (memref<f32>) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":103:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":106:3): error: block with no terminator, has %1 = "memref.load"(%arg0) {tag = "acc_host_after"} : (memref<f32>) -> f32
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":102:13): error: block with no terminator, has %0 = "acc.use_device"(%arg1) <{dataClause = #acc.data_clause<acc_use_device>, implicit = false, modifiers = #acc.data_clause_modifier<none>, operandSegmentSizes = array<i32: 1, 0, 0, 0>, structured = true, varType = tensor<f32>}> : (memref<f32>) -> memref<f32>
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":103:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":103:3): error: block with no terminator, has 
+"acc.host_data"(%0) <{operandSegmentSizes = array<i32: 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (memref<f32>) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5418726e5e9f708b56b5cec56a40e10e78d88712":103:3): error: empty block: expect at least a terminator

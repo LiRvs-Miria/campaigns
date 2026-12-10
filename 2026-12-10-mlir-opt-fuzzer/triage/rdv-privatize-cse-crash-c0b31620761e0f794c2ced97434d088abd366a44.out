@@ -1,0 +1,4 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c0b31620761e0f794c2ced97434d088abd366a44:7:52: error: expected children ops to implement TransformOpInterface
+  transform.named_sequence @reference_other_module(%arg0: !transform.any_op) {
+                                                   ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c0b31620761e0f794c2ced97434d088abd366a44:7:52: note: op without interface

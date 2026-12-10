@@ -1,0 +1,33 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f0c56d67d61f8ccf8ddf8ccada5559f185f8e38d:4:3: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+  wasmssa.func @select_i32(%cond: !wasmssa<local ref to i32>,
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f0c56d67d61f8ccf8ddf8ccada5559f185f8e38d:4:3: note: see current operation: 
+"wasmssa.func"() <{functionType = (i32, i32, i32) -> i32, sym_name = "select_i32"}> ({
+^bb0(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to i32>, %arg2: !wasmssa<local ref to i32>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i32>) -> i32
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to i32>) -> i32
+  %2 = "wasmssa.local_get"(%arg2) : (!wasmssa<local ref to i32>) -> i32
+  %3 = "wasmssa.select"(%1, %2, %0) : (i32, i32, i32) -> i32
+  "wasmssa.return"(%3) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f0c56d67d61f8ccf8ddf8ccada5559f185f8e38d:14:3: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+  wasmssa.func @select_f64(%cond: !wasmssa<local ref to i32>,
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-f0c56d67d61f8ccf8ddf8ccada5559f185f8e38d:14:3: note: see current operation: 
+"wasmssa.func"() <{functionType = (i32, f64, f64) -> f64, sym_name = "select_f64"}> ({
+^bb0(%arg0: !wasmssa<local ref to i32>, %arg1: !wasmssa<local ref to f64>, %arg2: !wasmssa<local ref to f64>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to i32>) -> i32
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to f64>) -> f64
+  %2 = "wasmssa.local_get"(%arg2) : (!wasmssa<local ref to f64>) -> f64
+  %3 = "wasmssa.select"(%1, %2, %0) : (f64, f64, i32) -> f64
+  "wasmssa.return"(%3) : (f64) -> ()
+}) : () -> ()
+module {
+  wasmssa.func @select_i32() {
+    wasmssa.return
+  }
+  wasmssa.func @select_f64() {
+    wasmssa.return
+  }
+}
+

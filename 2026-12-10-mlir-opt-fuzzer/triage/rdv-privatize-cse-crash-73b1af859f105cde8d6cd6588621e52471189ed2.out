@@ -1,0 +1,94 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:7:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @func_0() -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:7:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i64, sym_name = "func_0"}> ({
+  %0 = "wasmssa.const"() <{value = 10 : i32}> : () -> i32
+  %1 = "wasmssa.extend_i32_s"(%0) : (i32) -> i64
+  "wasmssa.return"(%1) : (i64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:17:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @func_1() -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:17:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i64, sym_name = "func_1"}> ({
+  %0 = "wasmssa.const"() <{value = 10 : i32}> : () -> i32
+  %1 = "wasmssa.extend_i32_u"(%0) : (i32) -> i64
+  "wasmssa.return"(%1) : (i64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:28:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @func_2() -> i32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:28:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i32, sym_name = "func_2"}> ({
+  %0 = "wasmssa.const"() <{value = 10 : i32}> : () -> i32
+  %1 = "wasmssa.extend"(%0) <{bitsToTake = 8 : i64}> : (i32) -> i32
+  "wasmssa.return"(%1) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:39:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @func_3() -> i32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:39:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i32, sym_name = "func_3"}> ({
+  %0 = "wasmssa.const"() <{value = 10 : i32}> : () -> i32
+  %1 = "wasmssa.extend"(%0) <{bitsToTake = 16 : i64}> : (i32) -> i32
+  "wasmssa.return"(%1) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:50:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @func_4() -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:50:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i64, sym_name = "func_4"}> ({
+  %0 = "wasmssa.const"() <{value = 10 : i64}> : () -> i64
+  %1 = "wasmssa.extend"(%0) <{bitsToTake = 8 : i64}> : (i64) -> i64
+  "wasmssa.return"(%1) : (i64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:61:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @func_5() -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:61:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i64, sym_name = "func_5"}> ({
+  %0 = "wasmssa.const"() <{value = 10 : i64}> : () -> i64
+  %1 = "wasmssa.extend"(%0) <{bitsToTake = 16 : i64}> : (i64) -> i64
+  "wasmssa.return"(%1) : (i64) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:72:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func @func_6() -> i64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-73b1af859f105cde8d6cd6588621e52471189ed2:72:1: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i64, sym_name = "func_6"}> ({
+  %0 = "wasmssa.const"() <{value = 10 : i64}> : () -> i64
+  %1 = "wasmssa.extend"(%0) <{bitsToTake = 32 : i64}> : (i64) -> i64
+  "wasmssa.return"(%1) : (i64) -> ()
+}) : () -> ()
+module {
+  wasmssa.func @func_0() {
+    %0 = wasmssa.const 10 : i32
+    wasmssa.return
+  }
+  wasmssa.func @func_1() {
+    %0 = wasmssa.const 10 : i32
+    wasmssa.return
+  }
+  wasmssa.func @func_2() {
+    %0 = wasmssa.const 10 : i32
+    wasmssa.return
+  }
+  wasmssa.func @func_3() {
+    %0 = wasmssa.const 10 : i32
+    wasmssa.return
+  }
+  wasmssa.func @func_4() {
+    %0 = wasmssa.const 10 : i64
+    wasmssa.return
+  }
+  wasmssa.func @func_5() {
+    %0 = wasmssa.const 10 : i64
+    wasmssa.return
+  }
+  wasmssa.func @func_6() {
+    %0 = wasmssa.const 10 : i64
+    wasmssa.return
+  }
+}
+

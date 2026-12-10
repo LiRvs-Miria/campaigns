@@ -1,0 +1,19 @@
+module attributes {omp.target_triples = ["amdgcn-amd-amdhsa"]} {
+  omp.declare_mapper "private" @mapper_with_iterator : !llvm.struct<"mapper_type", (array<10 x i32>)> {
+  ^bb0(%arg0: !llvm.ptr):
+    %0 = llvm.mlir.constant(0 : i64) : i64
+    %1 = llvm.mlir.constant(9 : i64) : i64
+    %2 = llvm.mlir.constant(1 : i64) : i64
+    %3 = omp.iterator(%arg1: i64) = (%0 to %1 step %2) {
+      %4 = llvm.getelementptr %arg0[0, 0] : (!llvm.ptr) -> !llvm.ptr, !llvm.struct<"mapper_type", (array<10 x i32>)>
+      %5 = omp.map.bounds lower_bound(%arg1 : i64) upper_bound(%arg1 : i64) stride(%2 : i64) start_idx(%0 : i64)
+      %6 = omp.map.info var_ptr(%4 : !llvm.ptr, !llvm.array<10 x i32>) map_clauses(tofrom) capture(ByRef) bounds(%5) name("") -> !llvm.ptr
+      omp.yield(%6 : !llvm.ptr)
+    } inclusive -> !omp.iterated<!llvm.ptr>
+    omp.declare_mapper.info map_iterated(%3 : !omp.iterated<!llvm.ptr>)
+  }
+  llvm.func @target_data_mapper_iterator() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

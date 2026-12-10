@@ -1,0 +1,54 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-07ad9f1f1d0b65aecdade03da3f917d1a23c9d57:4:3: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+  wasmssa.func @func_0() -> f32 {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-07ad9f1f1d0b65aecdade03da3f917d1a23c9d57:4:3: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> f32, sym_name = "func_0"}> ({
+  %0 = "wasmssa.local"() <{type = f32}> : () -> !wasmssa<local ref to f32>
+  %1 = "wasmssa.local"() <{type = f32}> : () -> !wasmssa<local ref to f32>
+  %2 = "wasmssa.const"() <{value = 8.000000e+00 : f32}> : () -> f32
+  %3 = "wasmssa.const"() <{value = 1.200000e+01 : f32}> : () -> f32
+  %4 = "wasmssa.add"(%2, %3) : (f32, f32) -> f32
+  "wasmssa.return"(%4) : (f32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-07ad9f1f1d0b65aecdade03da3f917d1a23c9d57:12:3: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+  wasmssa.func @func_1() -> i32 {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-07ad9f1f1d0b65aecdade03da3f917d1a23c9d57:12:3: note: see current operation: 
+"wasmssa.func"() <{functionType = () -> i32, sym_name = "func_1"}> ({
+  %0 = "wasmssa.local"() <{type = i32}> : () -> !wasmssa<local ref to i32>
+  %1 = "wasmssa.local"() <{type = i32}> : () -> !wasmssa<local ref to i32>
+  %2 = "wasmssa.const"() <{value = 8 : i32}> : () -> i32
+  %3 = "wasmssa.const"() <{value = 12 : i32}> : () -> i32
+  %4 = "wasmssa.add"(%2, %3) : (i32, i32) -> i32
+  "wasmssa.return"(%4) : (i32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-07ad9f1f1d0b65aecdade03da3f917d1a23c9d57:20:3: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+  wasmssa.func @func_2(%arg0: !wasmssa<local ref to i32>) -> i32 {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-07ad9f1f1d0b65aecdade03da3f917d1a23c9d57:20:3: note: see current operation: 
+"wasmssa.func"() <{functionType = (i32) -> i32, sym_name = "func_2"}> ({
+^bb0(%arg0: !wasmssa<local ref to i32>):
+  %0 = "wasmssa.const"() <{value = 3 : i32}> : () -> i32
+  "wasmssa.return"(%0) : (i32) -> ()
+}) : () -> ()
+module {
+  wasmssa.func @func_0() {
+    %0 = wasmssa.local of type f32
+    %1 = wasmssa.local of type f32
+    %2 = wasmssa.const 8.000000e+00 : f32
+    %3 = wasmssa.const 1.200000e+01 : f32
+    wasmssa.return
+  }
+  wasmssa.func @func_1() {
+    %0 = wasmssa.local of type i32
+    %1 = wasmssa.local of type i32
+    %2 = wasmssa.const 8 : i32
+    %3 = wasmssa.const 12 : i32
+    wasmssa.return
+  }
+  wasmssa.func @func_2() {
+    %0 = wasmssa.const 3 : i32
+    wasmssa.return
+  }
+}
+

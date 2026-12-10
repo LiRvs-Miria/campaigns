@@ -1,0 +1,8 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-014a076460ccb630e3288ac6458e3bcc71e96f01:7:1: error: 'spirv.ARM.Graph' op there should be at least one result
+spirv.ARM.Graph @experimental_ml_call(%arg0: !spirv.arm.tensor<1x16xf32>, %arg1: !spirv.arm.tensor<1x16xf32>) -> !spirv.arm.tensor<1x16xf32> {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-014a076460ccb630e3288ac6458e3bcc71e96f01:7:1: note: see current operation: 
+"spirv.ARM.Graph"() <{function_type = () -> (), sym_name = "experimental_ml_call", sym_visibility = "private"}> ({
+  %0 = "ub.poison"() <{value = #ub.poison}> : () -> !spirv.arm.tensor<1x16xf32>
+  "spirv.ARM.GraphOutputs"(%0) : (!spirv.arm.tensor<1x16xf32>) -> ()
+}) : () -> ()

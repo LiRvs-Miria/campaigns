@@ -1,0 +1,6 @@
+module attributes {omp.is_gpu = false, omp.is_target_device = false, omp.requires = #omp.clause_requires<none>, omp.target_triples = ["amdgcn-amd-amdhsa"], omp.version = #omp.version<version = 52>} {
+  llvm.func @assumed_shape_array_priv_() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+

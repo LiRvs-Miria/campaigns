@@ -1,0 +1,11 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5b507546f3b2d69c5b559631355c25b942d0c634:22:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.kernels dataOperands(%copy : memref<32xi32>) private(%priv : memref<i32>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-5b507546f3b2d69c5b559631355c25b942d0c634:22:3: note: see current operation: 
+"acc.kernels"(%4, %3) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1>}> ({
+  "acc.loop"(%0, %1, %0) <{inclusiveUpperbound = array<i1: true>, independent = [#acc.device_type<none>], operandSegmentSizes = array<i32: 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0>}> ({
+  ^bb0(%arg0: index):
+    "acc.yield"() : () -> ()
+  }) : (index, index, index) -> ()
+  "acc.terminator"() : () -> ()
+}) : (memref<i32>, memref<32xi32>) -> ()

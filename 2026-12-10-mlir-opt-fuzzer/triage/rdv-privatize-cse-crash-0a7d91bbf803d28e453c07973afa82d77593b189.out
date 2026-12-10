@@ -1,0 +1,7 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-0a7d91bbf803d28e453c07973afa82d77593b189:42:3: error: 'acc.parallel' op expected reduction as defining op
+  acc.parallel reduction(%0 : memref<f64>) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-0a7d91bbf803d28e453c07973afa82d77593b189:42:3: note: see current operation: 
+"acc.parallel"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0>}> ({
+  "acc.yield"() : () -> ()
+}) : (memref<f64>) -> ()

@@ -1,0 +1,10 @@
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff":18:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff":20:10): error: block with no terminator, has %1 = "acc.map_info"(%arg0, %0) <{descKind = #acc.desc_kind<none>, elementSize = 4 : i64, mapFlags = #acc.map_flags<to,from>, name = "a", operandSegmentSizes = array<i32: 1, 0, 0, 0, 1>, varType = f32}> : (!llvm.ptr, i64) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff":21:5): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff":21:5): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff":20:10): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff":21:5): error: block with no terminator, has 
+"acc.data"(%arg1, %1) <{operandSegmentSizes = array<i32: 1, 0, 0, 1>}> ({
+  "acc.terminator"() : () -> ()
+}) : (i1, !llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-2aa72dd73823e6d3f9b1c4f8a7475a184e0169ff":21:5): error: empty block: expect at least a terminator

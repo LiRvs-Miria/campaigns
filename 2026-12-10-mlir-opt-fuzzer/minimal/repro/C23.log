@@ -1,0 +1,8 @@
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8516162bb82a1f67ad0ccd0d95fd955b4320d5b1":4:1): error: empty block: expect at least a terminator
+loc("test.f90":3:5): error: block with no terminator, has %0 = "omp.map.info"(%arg0) <{map_capture_type = #omp.variable_capture_kind<ByRef>, map_type = #omp.clause_map_flags<to|from>, name = "x", operandSegmentSizes = array<i32: 1, 0, 0, 0>, partial_map = false, var_ptr_type = i32}> : (!llvm.ptr) -> !llvm.ptr
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8516162bb82a1f67ad0ccd0d95fd955b4320d5b1":6:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8516162bb82a1f67ad0ccd0d95fd955b4320d5b1":6:3): error: block with no terminator, has 
+"omp.target_data"(%0) <{operandSegmentSizes = array<i32: 0, 0, 1, 0, 0, 0>}> ({
+  "omp.terminator"() : () -> ()
+}) : (!llvm.ptr) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-8516162bb82a1f67ad0ccd0d95fd955b4320d5b1":6:3): error: empty block: expect at least a terminator

@@ -1,0 +1,8 @@
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc:37:5: error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+    omp.target kernel_type(spmd) map_entries(%74 -> %arg0 : !llvm.ptr) {
+    ^
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-e037cc8783f207665d7451892e1d169a8e9f83bc:37:5: note: see current operation: 
+"omp.target"(<<UNKNOWN SSA VALUE>>) <{kernel_type = #omp.kernel_type<spmd>, operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0>}> ({
+^bb0(%arg0: !llvm.ptr):
+  "omp.terminator"() : () -> ()
+}) {omp.combined} : (!llvm.ptr) -> ()

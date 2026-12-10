@@ -1,0 +1,16 @@
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-68bbe16f392049f2249c0dc310e133a84d4162fa:9:5: error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+    omp.target kernel_type(spmd) host_eval(%x -> %lb, %x -> %ub, %x -> %step : i32, i32, i32) {
+    ^
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-68bbe16f392049f2249c0dc310e133a84d4162fa:9:5: note: see current operation: 
+"omp.target"(<<UNKNOWN SSA VALUE>>, <<UNKNOWN SSA VALUE>>, <<UNKNOWN SSA VALUE>>) <{kernel_type = #omp.kernel_type<spmd>, operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0>}> ({
+^bb0(%arg0: i32, %arg1: i32, %arg2: i32):
+  "omp.terminator"() : () -> ()
+}) {omp.combined} : (i32, i32, i32) -> ()
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-68bbe16f392049f2249c0dc310e133a84d4162fa:55:5: error: 'omp.target' op SPMD kernel must capture an 'omp.loop_nest' operation
+    omp.target kernel_type(spmd) host_eval(%x -> %lb, %x -> %ub, %x -> %step : i32, i32, i32) {
+    ^
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-68bbe16f392049f2249c0dc310e133a84d4162fa:55:5: note: see current operation: 
+"omp.target"(<<UNKNOWN SSA VALUE>>, <<UNKNOWN SSA VALUE>>, <<UNKNOWN SSA VALUE>>) <{kernel_type = #omp.kernel_type<spmd>, operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0>}> ({
+^bb0(%arg0: i32, %arg1: i32, %arg2: i32):
+  "omp.terminator"() : () -> ()
+}) {omp.combined} : (i32, i32, i32) -> ()

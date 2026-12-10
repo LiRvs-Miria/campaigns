@@ -1,0 +1,7 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-4f826c35ad2dbf3309c57518837b00d4357d88e5:13:54: error: expected children ops to implement TransformOpInterface
+  transform.named_sequence private @__transform_main(%root: !transform.any_op) {
+                                                     ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-4f826c35ad2dbf3309c57518837b00d4357d88e5:13:54: note: op without interface
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-4f826c35ad2dbf3309c57518837b00d4357d88e5:14:8: error: expected error "unresolved external named sequence" was not produced
+    // expected-error @below {{unresolved external named sequence}}
+       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

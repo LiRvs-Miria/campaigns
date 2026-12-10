@@ -1,0 +1,37 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-96b2cb8c3535226da1aa211c46aafac8792b4cc4:15:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @copysign_f32(%arg0: !wasmssa<local ref to f32>, %arg1: !wasmssa<local ref to f32>) -> f32 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-96b2cb8c3535226da1aa211c46aafac8792b4cc4:15:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (f32, f32) -> f32, sym_name = "copysign_f32"}> ({
+^bb0(%arg0: !wasmssa<local ref to f32>, %arg1: !wasmssa<local ref to f32>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to f32>) -> f32
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to f32>) -> f32
+  %2 = "wasmssa.copysign"(%0, %1) : (f32, f32) -> f32
+  "wasmssa.return"(%2) : (f32) -> ()
+}) : () -> ()
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-96b2cb8c3535226da1aa211c46aafac8792b4cc4:33:1: error: 'wasmssa.func' op Wasm symbols do not support private visibility
+wasmssa.func exported @copysign_f64(%arg0: !wasmssa<local ref to f64>, %arg1: !wasmssa<local ref to f64>) -> f64 {
+^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-96b2cb8c3535226da1aa211c46aafac8792b4cc4:33:1: note: see current operation: 
+"wasmssa.func"() <{exported, functionType = (f64, f64) -> f64, sym_name = "copysign_f64"}> ({
+^bb0(%arg0: !wasmssa<local ref to f64>, %arg1: !wasmssa<local ref to f64>):
+  %0 = "wasmssa.local_get"(%arg0) : (!wasmssa<local ref to f64>) -> f64
+  %1 = "wasmssa.local_get"(%arg1) : (!wasmssa<local ref to f64>) -> f64
+  %2 = "wasmssa.copysign"(%0, %1) : (f64, f64) -> f64
+  "wasmssa.return"(%2) : (f64) -> ()
+}) : () -> ()
+module {
+  wasmssa.func exported @copysign_f32(%arg0: !wasmssa<local ref to f32>, %arg1: !wasmssa<local ref to f32>) -> f32 {
+    %0 = wasmssa.local_get %arg0 : ref to f32
+    %1 = wasmssa.local_get %arg1 : ref to f32
+    %2 = wasmssa.copysign %0 %1 : f32
+    wasmssa.return %2 : f32
+  }
+  wasmssa.func exported @copysign_f64(%arg0: !wasmssa<local ref to f64>, %arg1: !wasmssa<local ref to f64>) -> f64 {
+    %0 = wasmssa.local_get %arg0 : ref to f64
+    %1 = wasmssa.local_get %arg1 : ref to f64
+    %2 = wasmssa.copysign %0 %1 : f64
+    wasmssa.return %2 : f64
+  }
+}
+

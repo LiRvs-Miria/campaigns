@@ -1,0 +1,16 @@
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-7a94cbcdc892edf54e07d264d7b2795ffcc96116:7:3: error: branch has 1 operands for successor #0, but target block has 0
+  cf.br ^bb1(%0: tensor<5xf32>)
+  ^
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-7a94cbcdc892edf54e07d264d7b2795ffcc96116:7:3: note: see current operation: "cf.br"(%0)[^bb1] : (tensor<5xf32>) -> ()
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-7a94cbcdc892edf54e07d264d7b2795ffcc96116:3:4: error: expected error "failed to bufferize op" was not produced
+// expected-error @below{{failed to bufferize op}}
+   ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-7a94cbcdc892edf54e07d264d7b2795ffcc96116:4:4: error: expected error "incoming operands of block argument have incompatible buffer types" was not produced
+// expected-error @below{{incoming operands of block argument have incompatible buffer types}}
+   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-7a94cbcdc892edf54e07d264d7b2795ffcc96116:17:4: error: expected error "failed to bufferize op" was not produced
+// expected-error @below{{failed to bufferize op}}
+   ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/opencode/campaign-2026-12-10/remove-dead-values/artifacts/crash-7a94cbcdc892edf54e07d264d7b2795ffcc96116:18:4: error: expected error "could not infer buffer type of block argument" was not produced
+// expected-error @below{{could not infer buffer type of block argument}}
+   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

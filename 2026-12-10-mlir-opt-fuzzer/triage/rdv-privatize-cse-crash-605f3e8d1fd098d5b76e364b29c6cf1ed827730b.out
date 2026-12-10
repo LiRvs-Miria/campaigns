@@ -1,0 +1,10 @@
+module attributes {omp.is_target_device = false} {
+  llvm.func @omp_target_depend_() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+  llvm.mlir.global internal @_QFEa() {addr_space = 0 : i32, sym_visibility = "private"} : !llvm.array<40 x i32> {
+    %0 = llvm.mlir.zero : !llvm.array<40 x i32>
+    llvm.return %0 : !llvm.array<40 x i32>
+  }
+}
+

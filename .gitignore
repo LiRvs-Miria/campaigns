@@ -1,0 +1,3 @@
+# Bulk, regenerable campaign data — fingerprinted in each campaign's MANIFEST.md
+seeds/
+**/corpus/

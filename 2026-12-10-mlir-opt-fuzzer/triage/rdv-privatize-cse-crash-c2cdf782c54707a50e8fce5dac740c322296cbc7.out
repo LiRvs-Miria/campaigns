@@ -1,0 +1,7 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c2cdf782c54707a50e8fce5dac740c322296cbc7:13:3: error: expect data entry/exit operation or acc.getdeviceptr as defining op
+  acc.parallel dataOperands(%create : !llvm.ptr) {
+  ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-c2cdf782c54707a50e8fce5dac740c322296cbc7:13:3: note: see current operation: 
+"acc.parallel"(%0) <{operandSegmentSizes = array<i32: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1>}> ({
+  "acc.yield"() : () -> ()
+}) : (!llvm.ptr) -> ()

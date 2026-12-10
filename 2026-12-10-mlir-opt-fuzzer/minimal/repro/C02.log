@@ -1,0 +1,27 @@
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":22:11): error: 'acc.private' op expected symbol reference @privatization_memref_i64 to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":40:11): error: 'acc.private' op expected symbol reference @privatization_memref_i64 to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":22:11): error: 'acc.private' op expected symbol reference @privatization_memref_i64 to point to a private declaration
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":19:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":21:9): error: block with no terminator, has %1 = "arith.constant"() <{value = 1 : index}> : () -> index
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":23:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":22:11): error: block with no terminator, has %2 = "acc.private"(%arg0) <{dataClause = #acc.data_clause<acc_private>, implicit = true, modifiers = #acc.data_clause_modifier<none>, name = "", operandSegmentSizes = array<i32: 1, 0, 0, 0>, recipe = @privatization_memref_i64, structured = true, varType = i64}> : (memref<i64>) -> memref<i64>
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":23:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":23:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":23:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":23:3): error: block with no terminator, has 
+"acc.loop"(%1, %0, %1, %2) <{independent = [#acc.device_type<none>], operandSegmentSizes = array<i32: 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0>}> ({
+^bb0(%arg1: index):
+  %3 = "arith.index_cast"(%arg1) : (index) -> i64
+  "memref.store"(%3, %2) : (i64, memref<i64>) -> ()
+  "acc.yield"() : () -> ()
+}) : (index, index, index, memref<i64>) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":23:3): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":24:15): error: block with no terminator, has %3 = "arith.index_cast"(%arg1) : (index) -> i64
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":25:5): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":25:5): error: block with no terminator, has "memref.store"(%3, %2) : (i64, memref<i64>) -> ()
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":24:15): error: block with no terminator, has %3 = "arith.index_cast"(%arg1) : (index) -> i64
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":3:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":5:8): error: block with no terminator, has %0 = "memref.alloca"() <{operandSegmentSizes = array<i32: 0, 0>}> : () -> memref<i64>
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":6:3): error: null operand found
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":3:1): error: empty block: expect at least a terminator
+loc("/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-84a4f9690e2d86470d3225c2093d3919a51d4a87":9:3): error: block with no terminator, has "memref.dealloc"(%arg1) : (memref<i64>) -> ()

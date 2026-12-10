@@ -1,0 +1,187 @@
+INFO: found LLVMFuzzerCustomMutator (0x5643cf3f6da0). Disabling -len_control by default.
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (4432527 inline 8-bit counters): 4432527 [0x5643de7003d0, 0x5643deb3a65f), 
+INFO: Loaded 1 PC tables (4432527 PCs): 4432527 [0x5643deb3a660,0x5643e2edcf50), 
+INFO: -fork=3: fuzzing in separate process(s)
+INFO: -fork=3: 2641 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork52132.dir
+#189: cov: 139953 ft: 314281 corp: 2641 exec/s: 94 oom/timeout/crash: 0/0/0 time: 108s job: 1 dft_time: 0
+  NEW_FUNC: 0x5643d6a0f190 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::sparse_tensor::SparseTensorEncodingAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::sparse_tensor::SparseTensorEncodingAttr>(mlir::sparse_tensor::SparseTensorEncodingAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x7b7a190) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#488: cov: 139960 ft: 314315 corp: 2647 exec/s: 99 oom/timeout/crash: 0/0/0 time: 109s job: 2 dft_time: 0
+#883: cov: 139963 ft: 314344 corp: 2654 exec/s: 98 oom/timeout/crash: 0/0/0 time: 110s job: 3 dft_time: 0
+  NEW_FUNC: 0x5643cf0f7870 in llvm::detail::IEEEFloat::shiftSignificandRight(unsigned int) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x262870) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643d95f91a0 in mlir::DataLayoutSpecAttr::combineWith(llvm::ArrayRef<mlir::DataLayoutSpecInterface>) const (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xa7641a0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643d95f99a0 in combineOneSpec(mlir::DataLayoutSpecInterface, llvm::MapVector<mlir::TypeID, llvm::SmallVector<mlir::DataLayoutEntryInterface, 4u>, llvm::DenseMap<mlir::TypeID, unsigned int, llvm::DenseMapInfo<mlir::TypeID, void>, llvm::detail::DenseMapPair<mlir::TypeID, unsigned int>>, llvm::SmallVector<std::pair<mlir::TypeID, llvm::SmallVector<mlir::DataLayoutEntryInterface, 4u>>, 0u>, 0u>&, llvm::MapVector<mlir::StringAttr, mlir::DataLayoutEntryInterface, llvm::DenseMap<mlir::StringAttr, unsigned int, llvm::DenseMapInfo<mlir::StringAttr, void>, llvm::detail::DenseMapPair<mlir::StringAttr, unsigned int>>, llvm::SmallVector<std::pair<mlir::StringAttr, mlir::DataLayoutEntryInterface>, 0u>, 0u>&) DLTI.cpp
+  NEW_FUNC: 0x5643d9602640 in mlir::detail::DataLayoutSpecInterfaceInterfaceTraits::Model<mlir::DataLayoutSpecAttr>::combineWith(mlir::detail::DataLayoutSpecInterfaceInterfaceTraits::Concept const*, mlir::Attribute, llvm::ArrayRef<mlir::DataLayoutSpecInterface>) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xa76d640) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643d9607460 in mlir::DataLayoutEntryInterface* llvm::SmallVectorImpl<mlir::DataLayoutEntryInterface>::insert<llvm::mapped_iterator<std::pair<mlir::StringAttr, mlir::DataLayoutEntryInterface>*, auto llvm::make_second_range<llvm::MapVector<mlir::StringAttr, mlir::DataLayoutEntryInterface, llvm::DenseMap<mlir::StringAttr, unsigned int, llvm::DenseMapInfo<mlir::StringAttr, void>, llvm::detail::DenseMapPair<mlir::StringAttr, unsigned int>>, llvm::SmallVector<std::pair<mlir::StringAttr, mlir::DataLayoutEntryInterface>, 0u>, 0u>&>(llvm::MapVector<mlir::StringAttr, mlir::DataLayoutEntryInterface, llvm::DenseMap<mlir::StringAttr, unsigned int, llvm::DenseMapInfo<mlir::StringAttr, void>, llvm::detail::DenseMapPair<mlir::StringAttr, unsigned int>>, llvm::SmallVector<std::pair<mlir::StringAttr, mlir::DataLayoutEntryInterface>, 0u>, 0u>&)::'lambda'(std::pair<mlir::StringAttr, mlir::DataLayoutEntryInterface>&), mlir::DataLayoutEntryInterface&>, void>(mlir::DataLayoutEntryInterface*, llvm::MapVector<mlir::St  NEW_FUNC: 0x5643d9607b70 in mlir::DataLayoutEntryInterface* llvm::SmallVectorImpl<mlir::DataLayoutEntryInterface>::insert<mlir::DataLayoutEntryInterface const*, void>(mlir::DataLayoutEntryInterface*, mlir::DataLayoutEntryInterface const*, mlir::DataLayoutEntryInterface const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xa772b70) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643d9608350 in void llvm::SmallVectorImpl<mlir::DataLayoutEntryInterface>::append<mlir::DataLayoutEntryInterface const*, void>(mlir::DataLayoutEntryInterface const*, mlir::DataLayoutEntryInterface const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xa773350) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da2656a0 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::LLVM::TBAATypeDescriptorAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::LLVM::TBAATypeDescriptorAttr>(mlir::LLVM::TBAATypeDescriptorAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3d06a0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da2658b0 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::LLVM::TBAATagAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::LLVM::TBAATagAttr>(mlir::LLVM::TBAATagAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3d08b0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da27acc0 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::LLVM::detail::TBAARootAttrStorage* mlir::StorageUniquer::get<mlir::LLVM::detail::TBAARootAttrStorage, mlir::StringAttr>(llvm::function_ref<void (mlir::LLVM::detail::TBAARootAttrStorage*)>, mlir::TypeID, mlir::StringAttr&&)::'lambda'(mlir::StorageUniquer::BaseStorage const*)>(long, mlir::StorageUniquer::BaseStorage const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3e5cc0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#1635: cov: 140042 ft: 314624 corp: 2666 exec/s: 150 oom/timeout/crash: 0/0/0 time: 114s job: 4 dft_time: 0
+#2424: cov: 140052 ft: 314662 corp: 2680 exec/s: 131 oom/timeout/crash: 0/0/0 time: 115s job: 5 dft_time: 0
+  NEW_FUNC: 0x5643d9dd84b0 in mlir::OpTrait::SingleBlockImplicitTerminator<mlir::memref::AllocaScopeReturnOp>::Impl<mlir::memref::AllocaScopeOp>::buildTerminator(mlir::OpBuilder&, mlir::Location) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xaf434b0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#3142: cov: 140053 ft: 314667 corp: 2683 exec/s: 102 oom/timeout/crash: 0/0/0 time: 118s job: 6 dft_time: 0
+#3865: cov: 140061 ft: 314723 corp: 2701 exec/s: 90 oom/timeout/crash: 0/0/0 time: 123s job: 7 dft_time: 0
+#4986: cov: 140066 ft: 314732 corp: 2709 exec/s: 124 oom/timeout/crash: 0/0/0 time: 125s job: 8 dft_time: 0
+#5750: cov: 140068 ft: 314736 corp: 2711 exec/s: 76 oom/timeout/crash: 0/0/0 time: 129s job: 9 dft_time: 0
+#6627: cov: 140070 ft: 314766 corp: 2721 exec/s: 79 oom/timeout/crash: 0/0/0 time: 135s job: 10 dft_time: 0
+#7685: cov: 140072 ft: 314781 corp: 2724 exec/s: 88 oom/timeout/crash: 0/0/0 time: 137s job: 11 dft_time: 0
+#8894: cov: 140078 ft: 314814 corp: 2735 exec/s: 93 oom/timeout/crash: 0/0/0 time: 143s job: 12 dft_time: 0
+#10497: cov: 140092 ft: 314881 corp: 2755 exec/s: 114 oom/timeout/crash: 0/0/0 time: 150s job: 13 dft_time: 0
+#12063: cov: 140096 ft: 314897 corp: 2761 exec/s: 104 oom/timeout/crash: 0/0/0 time: 154s job: 14 dft_time: 0
+#13971: cov: 140100 ft: 314918 corp: 2773 exec/s: 119 oom/timeout/crash: 0/0/0 time: 161s job: 15 dft_time: 0
+#16046: cov: 140103 ft: 314936 corp: 2776 exec/s: 122 oom/timeout/crash: 0/0/0 time: 169s job: 16 dft_time: 0
+#17361: cov: 140104 ft: 314971 corp: 2788 exec/s: 73 oom/timeout/crash: 0/0/0 time: 173s job: 17 dft_time: 0
+#19109: cov: 140106 ft: 314977 corp: 2791 exec/s: 92 oom/timeout/crash: 0/0/0 time: 181s job: 18 dft_time: 0
+  NEW_FUNC: 0x5643daa28da0 in mlir::LLVM::vector_reduce_fadd::parse(mlir::OpAsmParser&, mlir::OperationState&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xbb93da0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643daa3d380 in mlir::LLVM::vector_reduce_fmul::parse(mlir::OpAsmParser&, mlir::OperationState&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xbba8380) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643daa75660 in mlir::RegisteredOperationName::Model<mlir::LLVM::vector_reduce_fadd>::getParseAssemblyFn() (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xbbe0660) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643daa864a0 in mlir::RegisteredOperationName::Model<mlir::LLVM::vector_reduce_fmul>::getParseAssemblyFn() (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xbbf14a0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#20911: cov: 140125 ft: 315018 corp: 2805 exec/s: 90 oom/timeout/crash: 0/0/0 time: 190s job: 19 dft_time: 0
+#22617: cov: 140143 ft: 315074 corp: 2814 exec/s: 81 oom/timeout/crash: 0/0/0 time: 196s job: 20 dft_time: 0
+#24229: cov: 140144 ft: 315113 corp: 2825 exec/s: 73 oom/timeout/crash: 0/0/0 time: 206s job: 21 dft_time: 0
+  NEW_FUNC: 0x5643cf0eede0 in void llvm::detail::initFromAPIntForSemantics<(llvm::APFloatBase::Semantics)1>(llvm::FloatRepr, llvm::APInt const&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x259de0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643cf11a150 in void llvm::detail::IEEEFloat::initFromIEEEAPInt<(llvm::APFloatBase::Semantics)1>(llvm::APInt const&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x285150) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#26455: cov: 140155 ft: 315147 corp: 2836 exec/s: 96 oom/timeout/crash: 0/0/0 time: 215s job: 22 dft_time: 0
+#28970: cov: 140173 ft: 315301 corp: 2842 exec/s: 104 oom/timeout/crash: 0/0/0 time: 222s job: 23 dft_time: 0
+#31177: cov: 140176 ft: 315361 corp: 2847 exec/s: 88 oom/timeout/crash: 0/0/0 time: 233s job: 24 dft_time: 0
+#33387: cov: 140177 ft: 315390 corp: 2859 exec/s: 85 oom/timeout/crash: 0/0/0 time: 243s job: 25 dft_time: 0
+#35854: cov: 140179 ft: 315405 corp: 2867 exec/s: 91 oom/timeout/crash: 0/0/0 time: 250s job: 26 dft_time: 0
+#38159: cov: 140187 ft: 315449 corp: 2881 exec/s: 82 oom/timeout/crash: 0/0/0 time: 264s job: 27 dft_time: 0
+#40837: cov: 140192 ft: 315460 corp: 2889 exec/s: 92 oom/timeout/crash: 0/0/0 time: 274s job: 28 dft_time: 0
+  NEW_FUNC: 0x5643da64fe80 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::LLVM::DILabelAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::LLVM::DILabelAttr>(mlir::LLVM::DILabelAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb7bae80) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#43437: cov: 140202 ft: 315492 corp: 2897 exec/s: 86 oom/timeout/crash: 0/0/0 time: 283s job: 29 dft_time: 0
+#46413: cov: 140203 ft: 315515 corp: 2910 exec/s: 96 oom/timeout/crash: 0/0/0 time: 297s job: 30 dft_time: 0
+  NEW_FUNC: 0x5643da2c2060 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::LLVM::detail::LLVMArrayTypeStorage* mlir::StorageUniquer::get<mlir::LLVM::detail::LLVMArrayTypeStorage, mlir::Type&, unsigned long&>(llvm::function_ref<void (mlir::LLVM::detail::LLVMArrayTypeStorage*)>, mlir::TypeID, mlir::Type&, unsigned long&)::'lambda'(mlir::StorageUniquer::BaseStorage const*)>(long, mlir::StorageUniquer::BaseStorage const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb42d060) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#48979: cov: 140212 ft: 315545 corp: 2925 exec/s: 80 oom/timeout/crash: 0/0/0 time: 308s job: 31 dft_time: 0
+#52313: cov: 140214 ft: 315573 corp: 2930 exec/s: 101 oom/timeout/crash: 0/0/0 time: 318s job: 32 dft_time: 0
+#55827: cov: 140218 ft: 315602 corp: 2942 exec/s: 103 oom/timeout/crash: 0/0/0 time: 334s job: 33 dft_time: 0
+#59416: cov: 140223 ft: 315619 corp: 2951 exec/s: 102 oom/timeout/crash: 0/0/0 time: 346s job: 34 dft_time: 0
+#62729: cov: 140230 ft: 315638 corp: 2962 exec/s: 92 oom/timeout/crash: 0/0/0 time: 356s job: 35 dft_time: 0
+#65601: cov: 140238 ft: 315655 corp: 2971 exec/s: 77 oom/timeout/crash: 0/0/0 time: 373s job: 36 dft_time: 0
+#69158: cov: 140240 ft: 315659 corp: 2974 exec/s: 93 oom/timeout/crash: 0/0/0 time: 387s job: 37 dft_time: 0
+  NEW_FUNC: 0x5643cf0efeb0 in void llvm::detail::initFromAPIntForSemantics<(llvm::APFloatBase::Semantics)11>(llvm::FloatRepr, llvm::APInt const&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x25aeb0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643cf11ae70 in void llvm::detail::IEEEFloat::initFromIEEEAPInt<(llvm::APFloatBase::Semantics)11>(llvm::APInt const&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x285e70) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#73046: cov: 140248 ft: 315679 corp: 2981 exec/s: 99 oom/timeout/crash: 0/0/0 time: 398s job: 38 dft_time: 0
+#76395: cov: 140248 ft: 315691 corp: 2988 exec/s: 83 oom/timeout/crash: 0/0/0 time: 415s job: 39 dft_time: 0
+#79842: cov: 140254 ft: 315736 corp: 2997 exec/s: 84 oom/timeout/crash: 0/0/0 time: 431s job: 40 dft_time: 0
+  NEW_FUNC: 0x5643da0fd570 in mlir::RegisteredOperationName::Model<mlir::arith::ConstantOp>::compareProperties(mlir::PropertyRef, mlir::PropertyRef) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb268570) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#83840: cov: 140263 ft: 315986 corp: 3011 exec/s: 95 oom/timeout/crash: 0/0/0 time: 444s job: 41 dft_time: 0
+  NEW_FUNC: 0x5643cf0eebf0 in void llvm::detail::initFromAPIntForSemantics<(llvm::APFloatBase::Semantics)0>(llvm::FloatRepr, llvm::APInt const&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x259bf0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643cf119fa0 in void llvm::detail::IEEEFloat::initFromIEEEAPInt<(llvm::APFloatBase::Semantics)0>(llvm::APInt const&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x284fa0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#87569: cov: 140274 ft: 316071 corp: 3024 exec/s: 86 oom/timeout/crash: 0/0/0 time: 461s job: 42 dft_time: 0
+#91476: cov: 140275 ft: 316074 corp: 3027 exec/s: 88 oom/timeout/crash: 0/0/0 time: 477s job: 43 dft_time: 0
+  NEW_FUNC: 0x5643da25ef70 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::LLVM::LoopAnnotationAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::LLVM::LoopAnnotationAttr>(mlir::LLVM::LoopAnnotationAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3c9f70) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da260cd0 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::LLVM::AccessGroupAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::LLVM::AccessGroupAttr>(mlir::LLVM::AccessGroupAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3cbcd0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da262350 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::LLVM::DIFileAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::LLVM::DIFileAttr>(mlir::LLVM::DIFileAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3cd350) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da274260 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::LLVM::detail::DISubprogramAttrStorage* mlir::StorageUniquer::get<mlir::LLVM::detail::DISubprogramAttrStorage, mlir::DistinctAttr, bool, mlir::DistinctAttr, mlir::LLVM::DICompileUnitAttr, mlir::LLVM::DIScopeAttr, mlir::StringAttr, mlir::StringAttr, mlir::LLVM::DIFileAttr, unsigned int, unsigned int, mlir::LLVM::DISubprogramFlags, mlir::LLVM::DISubroutineTypeAttr, llvm::ArrayRef<mlir::Attribute>, llvm::ArrayRef<mlir::LLVM::DINodeAttr>>(llvm::function_ref<void (mlir::LLVM::detail::DISubprogramAttrStorage*)>, mlir::TypeID, mlir::DistinctAttr&&, bool&&, mlir::DistinctAttr&&, mlir::LLVM::DICompileUnitAttr&&, mlir::LLVM::DIScopeAttr&&, mlir::StringAttr&&, mlir::StringAttr&&, mlir::LLVM::DIFileAttr&&, unsigned int&&, unsigned int&&, mlir::LLVM::DISubprogramFlags&&, mlir::LLVM::DISubroutineTypeAttr&&, llvm::ArrayRef<mlir::Attribute>&&, llvm::ArrayRef<mlir::LLVM::DINodeAttr>&&)::'lambda'(mlir::Stor  NEW_FUNC: 0x5643da2742a0 in mlir::LLVM::detail::DISubprogramAttrStorage::operator==(std::tuple<mlir::DistinctAttr, bool, mlir::DistinctAttr, mlir::LLVM::DICompileUnitAttr, mlir::LLVM::DIScopeAttr, mlir::StringAttr, mlir::StringAttr, mlir::LLVM::DIFileAttr, unsigned int, unsigned int, mlir::LLVM::DISubprogramFlags, mlir::LLVM::DISubroutineTypeAttr, llvm::ArrayRef<mlir::Attribute>, llvm::ArrayRef<mlir::LLVM::DINodeAttr>> const&) const (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3df2a0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#95092: cov: 140286 ft: 316107 corp: 3035 exec/s: 80 oom/timeout/crash: 0/0/0 time: 493s job: 44 dft_time: 0
+#100271: cov: 140289 ft: 316122 corp: 3045 exec/s: 112 oom/timeout/crash: 0/0/0 time: 510s job: 45 dft_time: 0
+  NEW_FUNC: 0x5643da280000 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::LLVM::detail::ModuleFlagAttrStorage* mlir::StorageUniquer::get<mlir::LLVM::detail::ModuleFlagAttrStorage, mlir::LLVM::ModFlagBehavior, mlir::StringAttr, mlir::Attribute>(llvm::function_ref<void (mlir::LLVM::detail::ModuleFlagAttrStorage*)>, mlir::TypeID, mlir::LLVM::ModFlagBehavior&&, mlir::StringAttr&&, mlir::Attribute&&)::'lambda'(mlir::StorageUniquer::BaseStorage const*)>(long, mlir::StorageUniquer::BaseStorage const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3eb000) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#104395: cov: 140293 ft: 316137 corp: 3056 exec/s: 87 oom/timeout/crash: 0/0/0 time: 526s job: 46 dft_time: 0
+#110022: cov: 140299 ft: 316146 corp: 3059 exec/s: 117 oom/timeout/crash: 0/0/0 time: 545s job: 47 dft_time: 0
+#115145: cov: 140306 ft: 316167 corp: 3070 exec/s: 104 oom/timeout/crash: 0/0/0 time: 561s job: 48 dft_time: 0
+#120407: cov: 140309 ft: 316176 corp: 3074 exec/s: 105 oom/timeout/crash: 0/0/0 time: 579s job: 49 dft_time: 0
+#124426: cov: 140309 ft: 316183 corp: 3078 exec/s: 78 oom/timeout/crash: 0/0/0 time: 599s job: 50 dft_time: 0
+#130121: cov: 140309 ft: 316186 corp: 3080 exec/s: 109 oom/timeout/crash: 0/0/0 time: 616s job: 51 dft_time: 0
+#134325: cov: 140310 ft: 316209 corp: 3087 exec/s: 79 oom/timeout/crash: 0/0/0 time: 634s job: 52 dft_time: 0
+#140151: cov: 140312 ft: 316221 corp: 3096 exec/s: 107 oom/timeout/crash: 0/0/0 time: 656s job: 53 dft_time: 0
+  NEW_FUNC: 0x5643da264ca0 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::LLVM::AliasScopeDomainAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::LLVM::AliasScopeDomainAttr>(mlir::LLVM::AliasScopeDomainAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3cfca0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da279760 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::LLVM::detail::AliasScopeDomainAttrStorage* mlir::StorageUniquer::get<mlir::LLVM::detail::AliasScopeDomainAttrStorage, mlir::Attribute, bool, mlir::StringAttr>(llvm::function_ref<void (mlir::LLVM::detail::AliasScopeDomainAttrStorage*)>, mlir::TypeID, mlir::Attribute&&, bool&&, mlir::StringAttr&&)::'lambda'(mlir::StorageUniquer::BaseStorage const*)>(long, mlir::StorageUniquer::BaseStorage const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3e4760) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da279f20 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::LLVM::detail::AliasScopeAttrStorage* mlir::StorageUniquer::get<mlir::LLVM::detail::AliasScopeAttrStorage, mlir::Attribute, mlir::LLVM::AliasScopeDomainAttr, mlir::StringAttr>(llvm::function_ref<void (mlir::LLVM::detail::AliasScopeAttrStorage*)>, mlir::TypeID, mlir::Attribute&&, mlir::LLVM::AliasScopeDomainAttr&&, mlir::StringAttr&&)::'lambda'(mlir::StorageUniquer::BaseStorage const*)>(long, mlir::StorageUniquer::BaseStorage const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3e4f20) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+  NEW_FUNC: 0x5643da27a9b0 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::LLVM::detail::AccessGroupAttrStorage* mlir::StorageUniquer::get<mlir::LLVM::detail::AccessGroupAttrStorage, mlir::DistinctAttr>(llvm::function_ref<void (mlir::LLVM::detail::AccessGroupAttrStorage*)>, mlir::TypeID, mlir::DistinctAttr&&)::'lambda'(mlir::StorageUniquer::BaseStorage const*)>(long, mlir::StorageUniquer::BaseStorage const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3e59b0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#145833: cov: 140320 ft: 316314 corp: 3100 exec/s: 103 oom/timeout/crash: 0/0/0 time: 673s job: 54 dft_time: 0
+#152708: cov: 140326 ft: 316326 corp: 3105 exec/s: 122 oom/timeout/crash: 0/0/0 time: 694s job: 55 dft_time: 0
+#159034: cov: 140330 ft: 316352 corp: 3114 exec/s: 110 oom/timeout/crash: 0/0/0 time: 715s job: 56 dft_time: 0
+#165069: cov: 140332 ft: 316380 corp: 3128 exec/s: 104 oom/timeout/crash: 0/0/0 time: 733s job: 57 dft_time: 0
+#171702: cov: 140332 ft: 316390 corp: 3133 exec/s: 112 oom/timeout/crash: 0/0/0 time: 757s job: 58 dft_time: 0
+#178956: cov: 140336 ft: 316405 corp: 3144 exec/s: 120 oom/timeout/crash: 0/0/0 time: 778s job: 59 dft_time: 0
+#185117: cov: 140336 ft: 316410 corp: 3147 exec/s: 101 oom/timeout/crash: 0/0/0 time: 798s job: 60 dft_time: 0
+#190629: cov: 140337 ft: 316414 corp: 3151 exec/s: 88 oom/timeout/crash: 0/0/0 time: 823s job: 61 dft_time: 0
+#196407: cov: 140337 ft: 316426 corp: 3155 exec/s: 91 oom/timeout/crash: 0/0/0 time: 844s job: 62 dft_time: 0
+#205243: cov: 140337 ft: 316435 corp: 3161 exec/s: 138 oom/timeout/crash: 0/0/0 time: 863s job: 63 dft_time: 0
+#211582: cov: 140338 ft: 316443 corp: 3167 exec/s: 97 oom/timeout/crash: 0/0/0 time: 889s job: 64 dft_time: 0
+  NEW_FUNC: 0x5643d5097310 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Type&)>::callback_fn<std::enable_if<detect_type_has_parse_method<mlir::async::ValueType>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomTypeWithFallback<mlir::async::ValueType>(mlir::async::ValueType&)::'lambda'(mlir::Type&)>(long, mlir::Type&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x6202310) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#218292: cov: 140339 ft: 316456 corp: 3172 exec/s: 101 oom/timeout/crash: 0/0/0 time: 913s job: 65 dft_time: 0
+#223603: cov: 140340 ft: 316461 corp: 3177 exec/s: 79 oom/timeout/crash: 0/0/0 time: 933s job: 66 dft_time: 0
+#231035: cov: 140341 ft: 316474 corp: 3184 exec/s: 109 oom/timeout/crash: 0/0/0 time: 960s job: 67 dft_time: 0
+#236752: cov: 140342 ft: 316500 corp: 3188 exec/s: 82 oom/timeout/crash: 0/0/0 time: 985s job: 68 dft_time: 0
+#243067: cov: 140343 ft: 316504 corp: 3192 exec/s: 90 oom/timeout/crash: 0/0/0 time: 1007s job: 69 dft_time: 0
+#249468: cov: 140344 ft: 316536 corp: 3200 exec/s: 90 oom/timeout/crash: 0/0/0 time: 1034s job: 70 dft_time: 0
+#256163: cov: 140344 ft: 316546 corp: 3209 exec/s: 92 oom/timeout/crash: 0/0/0 time: 1059s job: 71 dft_time: 0
+  NEW_FUNC: 0x5643cf0f0850 in void llvm::detail::initFromAPIntForSemantics<(llvm::APFloatBase::Semantics)16>(llvm::FloatRepr, llvm::APInt const&) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x25b850) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#263660: cov: 140348 ft: 316557 corp: 3215 exec/s: 102 oom/timeout/crash: 0/0/0 time: 1083s job: 72 dft_time: 0
+#271752: cov: 140348 ft: 316563 corp: 3218 exec/s: 109 oom/timeout/crash: 0/0/0 time: 1113s job: 73 dft_time: 0
+#279024: cov: 140351 ft: 316575 corp: 3225 exec/s: 96 oom/timeout/crash: 0/0/0 time: 1137s job: 74 dft_time: 0
+#285157: cov: 140351 ft: 316575 corp: 3225 exec/s: 80 oom/timeout/crash: 0/0/0 time: 1163s job: 75 dft_time: 0
+#292559: cov: 140352 ft: 316580 corp: 3228 exec/s: 96 oom/timeout/crash: 0/0/0 time: 1193s job: 76 dft_time: 0
+#299638: cov: 140353 ft: 316591 corp: 3233 exec/s: 90 oom/timeout/crash: 0/0/0 time: 1218s job: 77 dft_time: 0
+#307531: cov: 140353 ft: 316595 corp: 3237 exec/s: 99 oom/timeout/crash: 0/0/0 time: 1247s job: 78 dft_time: 0
+#316835: cov: 140355 ft: 316599 corp: 3239 exec/s: 116 oom/timeout/crash: 0/0/0 time: 1277s job: 79 dft_time: 0
+#326790: cov: 140355 ft: 316601 corp: 3241 exec/s: 122 oom/timeout/crash: 0/0/0 time: 1301s job: 80 dft_time: 0
+#335786: cov: 140355 ft: 316606 corp: 3245 exec/s: 109 oom/timeout/crash: 0/0/0 time: 1332s job: 81 dft_time: 0
+#346261: cov: 140357 ft: 316618 corp: 3252 exec/s: 126 oom/timeout/crash: 0/0/0 time: 1364s job: 82 dft_time: 0
+#356856: cov: 140357 ft: 316622 corp: 3256 exec/s: 126 oom/timeout/crash: 0/0/0 time: 1388s job: 83 dft_time: 0
+#366324: cov: 140361 ft: 316626 corp: 3259 exec/s: 111 oom/timeout/crash: 0/0/0 time: 1420s job: 84 dft_time: 0
+#376653: cov: 140361 ft: 316634 corp: 3263 exec/s: 120 oom/timeout/crash: 0/0/0 time: 1453s job: 85 dft_time: 0
+#387829: cov: 140361 ft: 316637 corp: 3266 exec/s: 128 oom/timeout/crash: 0/0/0 time: 1477s job: 86 dft_time: 0
+#397397: cov: 140365 ft: 316648 corp: 3269 exec/s: 108 oom/timeout/crash: 0/0/0 time: 1511s job: 87 dft_time: 0
+#406813: cov: 140368 ft: 316692 corp: 3275 exec/s: 105 oom/timeout/crash: 0/0/0 time: 1545s job: 88 dft_time: 0
+#416611: cov: 140368 ft: 316694 corp: 3277 exec/s: 108 oom/timeout/crash: 0/0/0 time: 1570s job: 89 dft_time: 0
+#426468: cov: 140368 ft: 316704 corp: 3286 exec/s: 108 oom/timeout/crash: 0/0/0 time: 1605s job: 90 dft_time: 0
+#438231: cov: 140368 ft: 316709 corp: 3289 exec/s: 127 oom/timeout/crash: 0/0/0 time: 1640s job: 91 dft_time: 0
+#450797: cov: 140368 ft: 316711 corp: 3290 exec/s: 135 oom/timeout/crash: 0/0/0 time: 1668s job: 92 dft_time: 0
+#460596: cov: 140368 ft: 316712 corp: 3291 exec/s: 104 oom/timeout/crash: 0/0/0 time: 1702s job: 93 dft_time: 0
+#469460: cov: 140368 ft: 316713 corp: 3292 exec/s: 93 oom/timeout/crash: 0/0/0 time: 1738s job: 94 dft_time: 0
+  NEW_FUNC: 0x5643cf21f900 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::detail::DenseResourceElementsAttrStorage* mlir::StorageUniquer::get<mlir::detail::DenseResourceElementsAttrStorage, mlir::ShapedType&, mlir::DialectResourceBlobHandle<mlir::BuiltinDialect>&>(llvm::function_ref<void (mlir::detail::DenseResourceElementsAttrStorage*)>, mlir::TypeID, mlir::ShapedType&, mlir::DialectResourceBlobHandle<mlir::BuiltinDialect>&)::'lambda'(mlir::StorageUniquer::BaseStorage const*)>(long, mlir::StorageUniquer::BaseStorage const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0x38a900) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#480962: cov: 140370 ft: 316721 corp: 3296 exec/s: 119 oom/timeout/crash: 0/0/0 time: 1766s job: 95 dft_time: 0
+#491359: cov: 140370 ft: 316724 corp: 3299 exec/s: 107 oom/timeout/crash: 0/0/0 time: 1803s job: 96 dft_time: 0
+#502717: cov: 140374 ft: 316732 corp: 3304 exec/s: 115 oom/timeout/crash: 0/0/0 time: 1839s job: 97 dft_time: 0
+#513029: cov: 140376 ft: 316738 corp: 3308 exec/s: 104 oom/timeout/crash: 0/0/0 time: 1870s job: 98 dft_time: 0
+#524120: cov: 140376 ft: 316741 corp: 3311 exec/s: 110 oom/timeout/crash: 0/0/0 time: 1906s job: 99 dft_time: 0
+#535795: cov: 140376 ft: 316742 corp: 3312 exec/s: 115 oom/timeout/crash: 0/0/0 time: 1943s job: 100 dft_time: 0
+#548062: cov: 140376 ft: 316743 corp: 3313 exec/s: 120 oom/timeout/crash: 0/0/0 time: 1975s job: 101 dft_time: 0
+#559682: cov: 140376 ft: 316746 corp: 3316 exec/s: 112 oom/timeout/crash: 0/0/0 time: 2013s job: 102 dft_time: 0
+  NEW_FUNC: 0x5643da2839d0 in llvm::ParseResult llvm::function_ref<llvm::ParseResult (mlir::Attribute&, mlir::Type)>::callback_fn<std::enable_if<detect_has_parse_method<mlir::LLVM::MDNodeAttr>::value, llvm::ParseResult>::type mlir::AsmParser::parseCustomAttributeWithFallback<mlir::LLVM::MDNodeAttr>(mlir::LLVM::MDNodeAttr&, mlir::Type)::'lambda'(mlir::Attribute&, mlir::Type)>(long, mlir::Attribute&, mlir::Type) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb3ee9d0) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#572718: cov: 140378 ft: 316752 corp: 3320 exec/s: 125 oom/timeout/crash: 0/0/0 time: 2051s job: 103 dft_time: 0
+#582696: cov: 140378 ft: 316758 corp: 3325 exec/s: 95 oom/timeout/crash: 0/0/0 time: 2083s job: 104 dft_time: 0
+#596143: cov: 140381 ft: 316764 corp: 3328 exec/s: 126 oom/timeout/crash: 0/0/0 time: 2122s job: 105 dft_time: 0
+#610631: cov: 140381 ft: 316765 corp: 3329 exec/s: 135 oom/timeout/crash: 0/0/0 time: 2162s job: 106 dft_time: 0
+#622169: cov: 140381 ft: 316769 corp: 3333 exec/s: 106 oom/timeout/crash: 0/0/0 time: 2195s job: 107 dft_time: 0
+#634501: cov: 140382 ft: 316772 corp: 3336 exec/s: 113 oom/timeout/crash: 0/0/0 time: 2235s job: 108 dft_time: 0
+#645713: cov: 140384 ft: 316778 corp: 3341 exec/s: 101 oom/timeout/crash: 0/0/0 time: 2275s job: 109 dft_time: 0
+#657553: cov: 140386 ft: 316780 corp: 3342 exec/s: 106 oom/timeout/crash: 0/0/0 time: 2309s job: 110 dft_time: 0
+#672603: cov: 140389 ft: 316785 corp: 3345 exec/s: 134 oom/timeout/crash: 0/0/0 time: 2349s job: 111 dft_time: 0
+#683996: cov: 140389 ft: 316785 corp: 3345 exec/s: 100 oom/timeout/crash: 0/0/0 time: 2390s job: 112 dft_time: 0
+#697240: cov: 140389 ft: 316785 corp: 3345 exec/s: 116 oom/timeout/crash: 0/0/0 time: 2425s job: 113 dft_time: 0
+#709197: cov: 140390 ft: 316790 corp: 3350 exec/s: 103 oom/timeout/crash: 0/0/0 time: 2467s job: 114 dft_time: 0
+#721291: cov: 140390 ft: 316790 corp: 3350 exec/s: 104 oom/timeout/crash: 0/0/0 time: 2510s job: 115 dft_time: 0
+#734231: cov: 140391 ft: 316792 corp: 3352 exec/s: 110 oom/timeout/crash: 0/0/0 time: 2545s job: 116 dft_time: 0
+#747271: cov: 140393 ft: 316800 corp: 3359 exec/s: 110 oom/timeout/crash: 0/0/0 time: 2588s job: 117 dft_time: 0
+#762273: cov: 140393 ft: 316801 corp: 3360 exec/s: 126 oom/timeout/crash: 0/0/0 time: 2633s job: 118 dft_time: 0
+#775715: cov: 140393 ft: 316802 corp: 3361 exec/s: 112 oom/timeout/crash: 0/0/0 time: 2668s job: 119 dft_time: 0
+#790143: cov: 140393 ft: 316802 corp: 3361 exec/s: 119 oom/timeout/crash: 0/0/0 time: 2711s job: 120 dft_time: 0
+#804921: cov: 140393 ft: 316811 corp: 3367 exec/s: 121 oom/timeout/crash: 0/0/0 time: 2758s job: 121 dft_time: 0
+#818256: cov: 140393 ft: 316818 corp: 3371 exec/s: 108 oom/timeout/crash: 0/0/0 time: 2794s job: 122 dft_time: 0
+#833775: cov: 140396 ft: 316824 corp: 3373 exec/s: 125 oom/timeout/crash: 0/0/0 time: 2838s job: 123 dft_time: 0
+#848678: cov: 140396 ft: 316826 corp: 3375 exec/s: 119 oom/timeout/crash: 0/0/0 time: 2886s job: 124 dft_time: 0
+#865155: cov: 140397 ft: 316828 corp: 3377 exec/s: 130 oom/timeout/crash: 0/0/0 time: 2924s job: 125 dft_time: 0
+#883362: cov: 140398 ft: 316835 corp: 3380 exec/s: 143 oom/timeout/crash: 0/0/0 time: 2968s job: 126 dft_time: 0
+#898149: cov: 140400 ft: 316838 corp: 3382 exec/s: 115 oom/timeout/crash: 0/0/0 time: 3017s job: 127 dft_time: 0
+#913461: cov: 140402 ft: 316870 corp: 3388 exec/s: 118 oom/timeout/crash: 0/0/0 time: 3057s job: 128 dft_time: 0
+#927147: cov: 140402 ft: 316870 corp: 3388 exec/s: 105 oom/timeout/crash: 0/0/0 time: 3101s job: 129 dft_time: 0
+#944010: cov: 140404 ft: 316873 corp: 3390 exec/s: 128 oom/timeout/crash: 0/0/0 time: 3152s job: 130 dft_time: 0
+#958915: cov: 140405 ft: 316876 corp: 3393 exec/s: 112 oom/timeout/crash: 0/0/0 time: 3191s job: 131 dft_time: 0
+#973934: cov: 140405 ft: 316880 corp: 3395 exec/s: 112 oom/timeout/crash: 0/0/0 time: 3236s job: 132 dft_time: 0
+#987410: cov: 140405 ft: 316893 corp: 3398 exec/s: 100 oom/timeout/crash: 0/0/0 time: 3289s job: 133 dft_time: 0
+#1002435: cov: 140405 ft: 316897 corp: 3400 exec/s: 111 oom/timeout/crash: 0/0/0 time: 3329s job: 134 dft_time: 0
+#1019608: cov: 140407 ft: 316899 corp: 3401 exec/s: 126 oom/timeout/crash: 0/0/0 time: 3376s job: 135 dft_time: 0
+  NEW_FUNC: 0x5643d9f6d090 in bool llvm::function_ref<bool (mlir::StorageUniquer::BaseStorage const*)>::callback_fn<mlir::complex::detail::NumberAttrStorage* mlir::StorageUniquer::get<mlir::complex::detail::NumberAttrStorage, llvm::APFloat&, llvm::APFloat&, mlir::ComplexType&>(llvm::function_ref<void (mlir::complex::detail::NumberAttrStorage*)>, mlir::TypeID, llvm::APFloat&, llvm::APFloat&, mlir::ComplexType&)::'lambda'(mlir::StorageUniquer::BaseStorage const*)>(long, mlir::StorageUniquer::BaseStorage const*) (/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer+0xb0d8090) (BuildId: 584a81d8076f6f4145d57ad3bcc627b7e3759db1)
+#1034012: cov: 140411 ft: 316949 corp: 3406 exec/s: 105 oom/timeout/crash: 0/0/0 time: 3429s job: 136 dft_time: 0
+#1048710: cov: 140411 ft: 316950 corp: 3407 exec/s: 106 oom/timeout/crash: 0/0/0 time: 3470s job: 137 dft_time: 0
+#1065792: cov: 140411 ft: 316956 corp: 3409 exec/s: 122 oom/timeout/crash: 0/0/0 time: 3518s job: 138 dft_time: 0
+#1082910: cov: 140414 ft: 316969 corp: 3412 exec/s: 122 oom/timeout/crash: 0/0/0 time: 3573s job: 139 dft_time: 0
+#1099455: cov: 140415 ft: 316996 corp: 3420 exec/s: 117 oom/timeout/crash: 0/0/0 time: 3615s job: 140 dft_time: 0
+INFO: fuzzed for 3619 seconds, wrapping up soon
+INFO: exiting: 0 time: 3619s

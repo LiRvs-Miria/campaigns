@@ -1,0 +1,4 @@
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-025cba7c7baca99dd36f2f668b698b7cc1844879:29:9: error: expected children ops to implement TransformOpInterface
+  %m2 = transform.apply_registered_pass "reconcile-unrealized-casts" to %module : (!transform.any_op) -> !transform.any_op
+        ^
+/tmp/opencode/campaign-2026-12-10/rdv-privatize-cse/artifacts/crash-025cba7c7baca99dd36f2f668b698b7cc1844879:29:9: note: op without interface

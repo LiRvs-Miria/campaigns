@@ -1,0 +1,6 @@
+module attributes {omp.is_target_device = false, omp.target_triples = ["amdgcn-amd-amdhsa"]} {
+  llvm.func @test_select_gen() attributes {sym_visibility = "private"} {
+    llvm.return
+  }
+}
+
