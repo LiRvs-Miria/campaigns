@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
+# Reproduces the 2026-12-10 run. Scratch tree ($BASE) uses the same per-slug
+# layout as runs/ in this repo; status.log is copied into campaign/ afterwards.
 set -u
-BASE=/tmp/opencode/campaign-2026-12-10
+BASE=${BASE:-/tmp/opencode/campaign-2026-12-10}
 FUZZER=/home/odot/github/llvm-project/build-fuzzer/bin/mlir-opt-fuzzer
 for slug in cse canonicalize remove-dead-values rdv-privatize-cse; do
   mkdir -p "$BASE/$slug/corpus" "$BASE/$slug/artifacts"

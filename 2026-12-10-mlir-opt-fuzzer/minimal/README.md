@@ -1,6 +1,6 @@
 # Campaign 2026-12-10 minimal repros
 
-> Provenance: mlir-opt-fuzzer `ed8631602d10` (branch `mlir-opt-fuzzer`, base upstream `3c6d1fb114a6`) + mlir-mutator `483f667` — see `../config.md`.
+> Provenance: mlir-opt-fuzzer `ed8631602d10` (branch `mlir-opt-fuzzer`, base upstream `3c6d1fb114a6`) + mlir-mutator `483f667` — see `../campaign/config.md`.
 > The C01–C21 repro commands only need a stock upstream `mlir-opt`; the fuzzer/mutator versions matter for C22/C23 (oracle-only classes).
 
 One minimal reproducer per finding class; the full mapping from the 171 artifacts to classes is `../triage/classes.json`.

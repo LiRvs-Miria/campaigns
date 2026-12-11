@@ -3,7 +3,7 @@
 Four closed pipelines × 1 h each, fresh seed corpus, crash-continue (`-fork` mode).
 Result summary: all four `rc=0`; 171 crash artifacts, all produced during the
 pre-fuzz seed scan; 0 new crashes in ~4.38 M mutation execs afterwards.
-Triage: 23 classes, minimal repros in `minimal/` (see `minimal/README.md`).
+Triage: 23 classes, minimal repros in `../minimal/` (see `../minimal/README.md`).
 
 ## mlir-opt-fuzzer provenance
 
@@ -66,12 +66,12 @@ No `--verify-failure-as-finding` option anymore (added in `bd81aec`, removed in
 
 ## Campaign configuration
 
-- launcher: `run.sh`; per slug:
+- launcher: `campaign/run.sh`; per slug:
   `-seed=1 -fork=3 -ignore_crashes=1 -ignore_ooms=1 -ignore_timeouts=1 -max_total_time=3600 -max_len=4096 -print_final_stats=1`
-  corpus dir + seed dir as inputs, `-artifact_prefix=<slug>/artifacts/`
+  corpus dir + seed dir as inputs, `-artifact_prefix=runs/<slug>/artifacts/`
 - `-fork` mode is what makes crash-continue work (`-ignore_crashes` is fork-mode-only)
 - seed corpus: all `.mlir` under `mlir/test` (upstream tree @ the fuzzer base), flattened: 3401 files, 40 MB,
   content SHA-1 `20321aec295c49ee980bb10da63951c34b1abfa1` (not stored in this repo — see `MANIFEST.md`)
-- layout: `<slug>/corpus` (not stored), `<slug>/artifacts`, `<slug>/log`; `status.log` records rc/elapsed
+- layout: `runs/<slug>/corpus` (not stored), `runs/<slug>/artifacts`, `runs/<slug>/log`; `campaign/status.log` records rc/elapsed
 - exec totals: cse 1,313,653 · canonicalize 971,666 · remove-dead-values 994,290 · rdv-privatize-cse 1,099,455
 - corpus end sizes (units): cse 3605 · canonicalize 4095 · remove-dead-values 3997 · rdv-privatize-cse 3420
