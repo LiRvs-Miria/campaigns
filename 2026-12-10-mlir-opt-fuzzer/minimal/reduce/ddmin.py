@@ -1,6 +1,7 @@
 import subprocess, sys, os
 cid, src, dst = sys.argv[1], sys.argv[2], sys.argv[3]
-pred = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test", f"{cid}.sh")
+HERE = os.path.dirname(os.path.abspath(__file__))
+pred = os.path.join(HERE, "..", "test", f"{cid}.sh")
 def interesting(lines):
     p = dst + ".try"
     with open(p, "w") as f: f.writelines(lines)

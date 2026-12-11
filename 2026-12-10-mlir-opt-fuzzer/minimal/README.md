@@ -3,8 +3,10 @@
 > Provenance: mlir-opt-fuzzer `ed8631602d10` (branch `mlir-opt-fuzzer`, base upstream `3c6d1fb114a6`) + mlir-mutator `483f667` — see `../campaign/config.md`.
 > The C01–C21 repro commands only need a stock upstream `mlir-opt`; the fuzzer/mutator versions matter for C22/C23 (oracle-only classes).
 
-One minimal reproducer per finding class; the full mapping from the 171 artifacts to classes is `../triage/classes.json`.
-Tester scripts: `test/C*.sh` (exit 1 = still reproduces). `mlir-reduce` fatally crashes on C01/C10/C11; those were reduced with `ddmin.py` (line-level delta debugging) instead.
+Layout: `repro/` is the deliverable (one minimal input per class), `test/` holds the per-class interestingness tests, and `reduce/` holds the fallback reducer with its seeds, chunks and logs.
+
+The full mapping from the 171 artifacts to classes is `../triage/classes.json`.
+Tester scripts: `test/C*.sh` (exit 1 = still reproduces). `mlir-reduce` fatally crashes on C01/C10/C11; those were reduced with `reduce/ddmin.py` (line-level delta debugging) instead, and the reducer-crash evidence lives in `reduce/logs/`.
 
 | Class | Artifacts | Repro file | Bytes | Representative artifact | Verifier error | Repro command |
 |---|---|---|---|---|---|---|
@@ -29,34 +31,15 @@ Tester scripts: `test/C*.sh` (exit 1 = still reproduces). `mlir-reduce` fatally 
 | C19 | 1 | repro/C19.mlir | 359 | `crash-2aa72dd73823e6…` | expect data entry/exit operation or acc.getdeviceptr as defining op | `mlir-opt --pass-pipeline='builtin.module(remove-dead-values)' repro/C19.mlir` |
 | C20 | 1 | repro/C20.mlir | 341 | `crash-4f826c35ad2dbf…` | expected children ops to implement TransformOpInterface | `mlir-opt --pass-pipeline='builtin.module(remove-dead-values)' repro/C20.mlir` |
 | C21 | 1 | repro/C21.mlir | 988 | `crash-56373a4cb3751e…` | null operand found | `mlir-opt --pass-pipeline='builtin.module(remove-dead-values)' repro/C21.mlir` |
-| C22 | 2 | repro/C22.mlir | 2503 | `crash-4bef285501c051…` | oracle-only (oracle parse wraps a top-level module one level deeper) | `(fuzzer-only) mlir-opt-fuzzer --pipeline=rdv-privatize-cse repro/C22.mlir` |
-| C23 | 66 | repro/C23.mlir | 272 | `crash-8516162bb82a1f…` | oracle-only (oracle parse wraps a top-level module one level deeper) | `(fuzzer-only) mlir-opt-fuzzer --pipeline=rdv-privatize-cse repro/C23.mlir` |
+| C22 | 2 | repro/C22.mlir | 2503 | `crash-4bef285501c051…` | oracle-only; no stock `mlir-opt` repro | `(fuzzer-only) mlir-opt-fuzzer --pipeline=rdv-privatize-cse repro/C22.mlir` |
+| C23 | 66 | repro/C23.mlir | 272 | `crash-8516162bb82a1f…` | oracle-only; no stock `mlir-opt` repro | `(fuzzer-only) mlir-opt-fuzzer --pipeline=rdv-privatize-cse repro/C23.mlir` |
 
-## Mechanism notes
+## Disposition
 
-- C13/C19/C12 (acc), C22/C23 (omp.target_data): `remove-dead-values` replaces results of "dead"
-  `acc.create` / `omp.map.info` with `ub.poison`, breaking the structural constraints of
-  `dataOperands` / `map_entries`. Oracle error text (extracted from the Diagnostic under lldb):
-  "expect data entry/exit operation or acc.getdeviceptr as defining op",
-  "map argument is not a map entry operation".
-- C14/C20 (transform): `symbol-privatize` marks `transform.named_sequence` symbols private; the
-  `transform.include` reference across named sequences is then removed/rewritten by RDV
-  -> "expected children ops to implement TransformOpInterface".
-- C01 (vector.mask): canonicalization folds the destination `tensor.cast` into the masked
-  `vector.transfer_write`, leaving a second op inside the single-op mask region.
-- C09/C07 (omp wrappers): privatize+RDV removes the single nested loop op of `omp.wsloop`/`omp.simd`.
-- C17/C18/C21 (RDV alone reproduces): RDV removes the `omp.loop_nest` captured by `omp.target` /
-  rewrites branch operands inconsistently / breaks SSA uses ("null operand found").
-- C16/C21: the same artifact crashed both pipelines; C16 under the full rdv pipeline,
-  C21 under `remove-dead-values` alone.
-- C00 (46 artifacts, CLOSED): the wasm `setVisibility` setter refuses private visibility with
-  `emitOpError` but leaves the IR valid; the oracle counted any error diagnostic as a finding
-  -> false positive, not an upstream bug. Oracle precision issue, fixed in `d37050480401`
-  (the branch now re-verifies the output before treating an error diagnostic as a finding).
-  The reproducer lives on as the upstream regression test
-  `mlir/test/mlir-opt-fuzzer/benign-error-diagnostic.mlir`; `repro/C00.mlir` and `test/C00.sh`
-  are retired from this package.
-- C22/C23 (68 artifacts): reproduce only under the oracle. The oracle's `parseSourceString<ModuleOp>`
-  wraps a top-level `module {}` one level deeper (confirmed under lldb), so module-anchored passes
-  run on the wrapper. The equivalent mlir-opt invocation with an explicitly wrapped module does not
-  fail -> harness divergence, keep local for now.
+- C01–C21: product findings, issue candidates (4 distinct patterns to file;
+  the rest attach to #237126 / the RFC).
+- C22/C23: oracle-only; kept local, pending a harness-side decision.
+- C00: closed as an oracle false positive, fixed in `d37050480401`; the
+  reproducer lives on as the upstream regression test
+  `mlir/test/mlir-opt-fuzzer/benign-error-diagnostic.mlir` (`repro/C00.mlir`
+  and `test/C00.sh` retired from this package).
